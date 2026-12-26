@@ -73,6 +73,15 @@ class Citation:
     url: str
 
 
+@dataclass(slots=True, frozen=True)
+class Notice:
+    """The cited text is printed in the official edition but is not the whole story today."""
+
+    text: str
+    source: str
+    noted: str  # date someone last checked it
+
+
 @dataclass(slots=True)
 class Segment:
     text: str
@@ -89,6 +98,7 @@ class Answer:
     generator: str
     hits: list[Hit]
     warnings: list[str] = field(default_factory=list)
+    notices: list[Notice] = field(default_factory=list)
     timings_ms: dict[str, float] = field(default_factory=dict)
     usage: dict[str, int] = field(default_factory=dict)
 

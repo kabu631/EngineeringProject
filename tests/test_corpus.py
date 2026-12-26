@@ -7,9 +7,17 @@ from pathlib import Path
 import pdfplumber
 import pytest
 
-from hybrid_rag.chunking import _paragraphs, _sections, join_lines, structure_chunks
+from hybrid_rag.chunking import (
+    _paragraphs,
+    _sections,
+    join_lines,
+    paragraph_spans,
+    structure_chunks,
+)
 from hybrid_rag.corpus import load_documents
 from hybrid_rag.evals.dataset import load_cases
+from hybrid_rag.generation import make_citation
+from hybrid_rag.notices import Notices
 
 ROOT = Path(__file__).parents[1]
 
@@ -81,3 +89,41 @@ def test_eval_set_quotes_exist_in_the_documents(documents):
     from hybrid_rag.evals.metrics import has_key_facts
 
     assert [c.id for c in cases if not has_key_facts(c.expected_answer, c)] == []
+
+
+@pytest.mark.parametrize(
+    ("doc_id", "number", "starts", "ends"),
+    [
+        ("45-cfr-164", "164.312(a)(2)(iii)", "(iii) Automatic logoff", "time of inactivity."),
+        ("29-cfr-541", "541.600(f)", "(f) Hourly rate for computer", "§ 541.400(b)."),
+        ("16-cfr-314", "314.4(c)", "(c) Design and implement", None),
+    ],
+)
+def test_a_paragraph_number_finds_exactly_that_paragraph(documents, doc_id, number, starts, ends):
+    citation, start, end = paragraph_spans(documents[doc_id])[number]
+    text = join_lines(documents[doc_id].lines[start:end])
+    assert citation.endswith(number) and text.startswith(starts)
+    if ends:
+        assert text.endswith(ends)
+    else:  # a paragraph with sub-paragraphs includes them, and stops at the next letter
+        assert "(8)" in text and "\n(d)" not in text
+
+
+@pytest.mark.parametrize(
+    ("doc_id", "number", "expected"),
+    [
+        ("29-cfr-541", "541.600(a)(2)", "$684"),
+        ("29-cfr-541", "541.600(f)", None),  # the computer rate was not part of the 2024 rule
+        ("45-cfr-164", "164.509(a)", "Purl"),
+        ("45-cfr-164", "164.312(a)(2)(iii)", None),
+        ("45-cfr-160", "160.404(b)(2)(i)", "part 102"),
+        ("45-cfr-160", "160.402(a)", None),
+    ],
+)
+def test_notices_appear_on_superseded_text_only(documents, doc_id, number, expected):
+    span = paragraph_spans(documents[doc_id])[number]
+    cited = make_citation(documents[doc_id], *span)
+    found = Notices.from_manifest(ROOT / "corpus").for_citations(documents, [cited])
+    assert bool(found) == bool(expected)
+    if expected:
+        assert expected in found[0].text and found[0].source.startswith("https://")

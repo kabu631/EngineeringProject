@@ -43,7 +43,15 @@
       "title": "White-Collar Overtime Exemptions (FLSA)",
       "edition": "July 1, 2025",
       "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol3/pdf/CFR-2025-title29-vol3-part541.pdf",
-      "sha256": "72c68e9a30fadf16c05fbe7eda1bf6515dbe4ce068a82b9433d2d4e76f653dcd"
+      "sha256": "72c68e9a30fadf16c05fbe7eda1bf6515dbe4ce068a82b9433d2d4e76f653dcd",
+      "notices": [
+        {
+          "pattern": "\\$(844|1,128|1,210|2,256|2,444|4,888|132,964|151,164)|541\\.607",
+          "text": "The 2024 salary thresholds printed here are no longer in force. A federal court vacated them in November 2024 and the Department of Labor withdrew them in May 2026, returning to $684 per week, or $107,432 per year for highly compensated employees.",
+          "source": "https://www.jacksonlewis.com/insights/status-quo-dol-final-rule-keeps-overtime-salary-levels-2019-thresholds",
+          "noted": "2026-12-26"
+        }
+      ]
     },
     {
       "doc_id": "29-cfr-825",
@@ -70,7 +78,15 @@
       "title": "HIPAA General Administrative Requirements and Enforcement",
       "edition": "October 1, 2025",
       "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-part160.pdf",
-      "sha256": "1fbff6e53c24f8ca0c47f715fc28ea973d283f29e10b0f2eaab11070d84910da"
+      "sha256": "1fbff6e53c24f8ca0c47f715fc28ea973d283f29e10b0f2eaab11070d84910da",
+      "notices": [
+        {
+          "pattern": "§ 160\\.404[\\s\\S]*\\$",
+          "text": "These are the amounts before inflation adjustment. Section 160.404(a) says the current ones are published each year at 45 CFR part 102, which is not in this collection.",
+          "source": "https://www.ecfr.gov/current/title-45/part-102",
+          "noted": "2026-12-26"
+        }
+      ]
     },
     {
       "doc_id": "45-cfr-164",
@@ -79,7 +95,15 @@
       "title": "HIPAA Security, Breach Notification and Privacy Rules",
       "edition": "October 1, 2025",
       "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-part164.pdf",
-      "sha256": "07a0d9f17aa5d350c35c09fa956e91d2b3e966343d6a86bbd89983228f5c840f"
+      "sha256": "07a0d9f17aa5d350c35c09fa956e91d2b3e966343d6a86bbd89983228f5c840f",
+      "notices": [
+        {
+          "pattern": "§ 164\\.509|reproductive health care|\\battestation|164\\.502\\(a\\)\\(5\\)\\(iii\\)",
+          "text": "This text comes from the 2024 reproductive health care amendments to HIPAA. A federal court vacated most of them in June 2025 (Purl v. HHS), although they are still printed.",
+          "source": "https://canons.sog.unc.edu/2025/09/final-update-2024-hipaa-final-rule/",
+          "noted": "2026-12-26"
+        }
+      ]
     }
   ]
 }

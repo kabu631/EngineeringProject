@@ -8,15 +8,15 @@ import hashlib
 import json
 import logging
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
 
-from .chunking import chunk_document
+from .chunking import chunk_document, paragraph_spans
 from .config import Settings
-from .corpus import load_documents
+from .corpus import load_documents, read_manifest
 from .encoders import Embedder
 from .lexical import BM25Index, citations, tokenize
 from .types import Chunk, Document, Line
@@ -41,6 +41,7 @@ class Index:
         self.chunks = chunks
         self.vectors = vectors
         self.bm25 = BM25Index(chunks)
+        self._spans: dict[str, dict[str, tuple[str, int, int]]] = {}
         # Every citation, and every prefix of it, to the chunks that print it.
         self._by_citation: dict[str, list[int]] = defaultdict(list)
         for i, chunk in enumerate(chunks):
@@ -54,10 +55,24 @@ class Index:
             i for c in citations(query) for i in self._by_citation.get(c, [])
         ))  # fmt: skip
 
-    def vector_search(self, query_vector: np.ndarray, k: int) -> list[tuple[int, float]]:
+    def vector_search(
+        self, query_vector: np.ndarray, k: int, allowed: np.ndarray | None = None
+    ) -> list[tuple[int, float]]:
         scores = self.vectors @ query_vector
+        if allowed is not None:
+            scores = np.where(allowed, scores, -np.inf)
         order = np.argsort(-scores, kind="stable")[:k]
-        return [(int(i), float(scores[i])) for i in order]
+        return [(int(i), float(scores[i])) for i in order if np.isfinite(scores[i])]
+
+    def in_documents(self, doc_ids: Collection[str]) -> np.ndarray:
+        """Mask of the chunks that belong to these documents."""
+        return np.array([c.doc_id in doc_ids for c in self.chunks])
+
+    def cited_span(self, doc_id: str, citation: str) -> tuple[str, int, int] | None:
+        """Printed citation and lines of a paragraph, given a number such as "164.312(a)(2)"."""
+        if doc_id not in self._spans:
+            self._spans[doc_id] = paragraph_spans(self.documents[doc_id])
+        return self._spans[doc_id].get(citation.lower())
 
 
 def _normalise(vectors: np.ndarray) -> np.ndarray:
@@ -65,10 +80,14 @@ def _normalise(vectors: np.ndarray) -> np.ndarray:
 
 
 def fingerprint(settings: Settings) -> str:
-    manifest = (settings.corpus_dir / "manifest.json").read_bytes()
+    # Only what ends up in the index; editing a notice must not force a rebuild.
+    manifest = json.dumps(
+        [[e[k] for k in ("doc_id", "citation", "title", "url", "sha256")]
+         for e in read_manifest(settings.corpus_dir)]
+    )  # fmt: skip
     parts = [str(INDEX_VERSION), settings.embed_model, settings.chunker,
              str(settings.chunk_max_chars)]  # fmt: skip
-    return hashlib.sha256(manifest + "|".join(parts).encode()).hexdigest()[:16]
+    return hashlib.sha256("|".join([manifest, *parts]).encode()).hexdigest()[:16]
 
 
 def _path(settings: Settings) -> Path:

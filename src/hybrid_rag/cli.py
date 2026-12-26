@@ -37,6 +37,8 @@ def cmd_ask(settings: Settings, args) -> int:
             same_page = c.page_end == c.page_start
             where += f"–{c.line_end}" if same_page else f" to p. {c.page_end}, line {c.line_end}"
         print(f"  [{c.citation}; {where}] {c.url}")
+    for notice in answer.notices:
+        print(f"  ! {notice.text} {notice.source}")
     for warning in answer.warnings:
         print(f"  ! {warning}")
     return 0

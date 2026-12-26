@@ -47,6 +47,10 @@ class Settings(BaseSettings):
     judge_model: str | None = None
 
     max_question_chars: int = 1000
+    # Questions and searches per client IP; 0 turns the limit off.
+    rate_limit_per_minute: int = 30
+    # Reader feedback is appended here, one JSON object per line.
+    feedback_path: Path = ROOT / "data" / "feedback.jsonl"
 
 
 @lru_cache

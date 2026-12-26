@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:44:17+00:00",
+  "generated_at": "2026-12-26T15:06:11+00:00",
   "split": "test",
   "corpus": {
     "documents": 9,
@@ -59,7 +59,7 @@
             "n": 38
           }
         },
-        "latency_ms_p50": 0.11967699992965208
+        "latency_ms_p50": 0.11216999973839847
       },
       {
         "chunker": "structure",
@@ -90,7 +90,7 @@
             "n": 38
           }
         },
-        "latency_ms_p50": 10.721103999912884
+        "latency_ms_p50": 9.345022999696084
       },
       {
         "chunker": "structure",
@@ -121,7 +121,7 @@
             "n": 38
           }
         },
-        "latency_ms_p50": 11.04975199996261
+        "latency_ms_p50": 11.266841000178829
       },
       {
         "chunker": "structure",
@@ -152,7 +152,7 @@
             "n": 38
           }
         },
-        "latency_ms_p50": 851.1318969999593
+        "latency_ms_p50": 841.6231300002437
       },
       {
         "chunker": "fixed",
@@ -183,7 +183,7 @@
             "n": 38
           }
         },
-        "latency_ms_p50": 940.6116870000005
+        "latency_ms_p50": 849.8985729997912
       }
     ],
     "recall_by_category": {
@@ -461,32 +461,546 @@
         "n": 10
       }
     },
-    "failures": [
-      "num-abandonment",
-      "num-pentest",
-      "para-cash-patient",
-      "para-inlaws",
-      "para-voice-search-child",
-      "para-one-and-half-days",
-      "para-company-picnic-ball",
-      "tab-florist",
-      "tab-contingency-required",
-      "conf-amend-vs-access",
-      "conf-ftc-safeguards-notice",
-      "conf-phr-media",
-      "conf-willful-corrected",
-      "multi-small-institution",
-      "multi-breach-threshold-timing",
-      "multi-retention-compare",
-      "no-osha-fine",
-      "no-phr-fine-amount",
-      "no-paid-leave-state",
-      "no-164-316-encryption-algorithm",
-      "no-nonexistent-section",
-      "no-coppa-application-fee",
-      "no-hipaa-breach-ceo"
+    "cases": [
+      {
+        "id": "id-mfa-clause",
+        "category": "Exact citation or term",
+        "question": "What does 16 CFR 314.4(c)(5) say?",
+        "expected": "It requires multi-factor authentication for any individual accessing any information system, unless the Qualified Individual has approved in writing reasonably equivalent or more secure access controls.",
+        "answer": "(5) Implement multi-factor authentication for any individual accessing any information system, unless your Qualified Individual has approved in writing the use of reasonably equivalent or more secure access controls;",
+        "cited": [
+          "16 CFR \u00a7 314.4(c)(5)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "id-privacy-official",
+        "category": "Exact citation or term",
+        "question": "Who must be designated under \u00a7 164.530(a)(1)(i)?",
+        "expected": "A privacy official responsible for developing and implementing the entity's privacy policies and procedures.",
+        "answer": "(a)(1) Standard: Personnel designations. (i) A covered entity must designate a privacy official who is responsible for the development and implementation of the policies and procedures of the entity.",
+        "cited": [
+          "45 CFR \u00a7 164.530(a)(1)(i)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "id-dol-form-caregiver",
+        "category": "Exact citation or term",
+        "question": "What are forms WH-385 and WH-385-V for?",
+        "expected": "They are optional DOL forms for obtaining certification for leave to care for a covered servicemember with a serious injury or illness.",
+        "answer": "(d) DOL has developed optional forms (WH\u2013385, WH\u2013385\u2013V) for employees\u2019 use in obtaining certification that meets FMLA\u2019s certification requirements, which may be obtained from local offices of the Wage and Hour Division or on the Internet at www.dol.gov/whd. These optional forms reflect certification requirements so as to permit the employee to furnish appropriate information to support his or her request for leave to care for a covered servicemember with a serious injury or illness. WH\u2013385, WH\u2013385\u2013V, or another form containing the same basic information, may be used by the employer; however, no information may be required beyond that specified in this section. In all instances the information on the certification must relate only to the serious injury or illness for which the current need for leave exists.\n\n(1) If an employee will need leave to care for a covered servicemember beyond the expiration date specified in an ITO or ITA, an employer may request that the employee have one of the authorized health care providers listed under \u00a7 825.310(a) complete the DOL optional certification form (WH\u2013385) or an employer\u2019s own form, as requisite certification for the remainder of the employee\u2019s necessary leave period.",
+        "cited": [
+          "29 CFR \u00a7 825.310(d)",
+          "29 CFR \u00a7 825.310(e)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "id-itu-e164",
+        "category": "Exact citation or term",
+        "question": "Which ITU-T recommendation is incorporated by reference in the telemarketing recordkeeping section, and when was it published?",
+        "expected": "Recommendation ITU-T E.164, Series E, published 11/2010.",
+        "answer": "(2) The format for international telephone numbers must comport with the standard established in the International Telecommunications Union\u2019s Recommendation ITU\u2013T E.164: Series E: Overall Network Operation, Telephone Service, Service Operation and Human Factors, published 11/2010 (incorporated by reference, see paragraph (g)(1) of this section);\n\n(1) Recommendation ITU\u2013T E.164: Series E: Overall Network Operation, Telephone Service, Service Operation and Human Factors, published 11/2010.",
+        "cited": [
+          "16 CFR \u00a7 310.5",
+          "16 CFR \u00a7 310.5(g)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "id-1904-39-phone",
+        "category": "Exact citation or term",
+        "question": "What is OSHA's toll-free number for reporting a fatality?",
+        "expected": "1-800-321-OSHA (1-800-321-6742).",
+        "answer": "(ii) By telephone to the OSHA tollfree central telephone number, 1\u2013800\u2013 321\u2013OSHA (1\u2013800\u2013321\u20136742).\n\n(b) Implementation\u2014(1) If the Area Office is closed, may I report the fatality, in-patient hospitalization, amputation, or loss of an eye by leaving a message on OSHA\u2019s answering machine, faxing the Area Office, or sending an email? No, if the Area Office is closed, you must report the fatality, in-patient hospitalization, amputation, or loss of an eye using either the 800 number or the reporting application located on OSHA\u2019s public Web site at www.osha.gov.",
+        "cited": [
+          "29 CFR \u00a7 1904.39(a)",
+          "29 CFR \u00a7 1904.39(b)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "num-abandonment",
+        "category": "Amounts and deadlines",
+        "question": "What share of answered calls may a telemarketer abandon and still be in the safe harbor?",
+        "expected": "No more than three percent of all calls answered by a person, measured over a campaign shorter than 30 days or over each successive 30-day period.",
+        "answer": "(v) Initiating any outbound telephone call that delivers a prerecorded message, other than a prerecorded message permitted for compliance with the call abandonment safe harbor in \u00a7 310.4(b)(4)(iii), unless:\n\n(iv) Abandoning any outbound telephone call. An outbound telephone call is \u201cabandoned\u201d under this section if a person answers it and the telemarketer does not connect the call to a sales representative within two (2) seconds of the person\u2019s completed greeting.",
+        "cited": [
+          "16 CFR \u00a7 310.4(b)(1)"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "num-dnc-fee",
+        "category": "Amounts and deadlines",
+        "question": "How much does access to the Do Not Call Registry cost per area code, what is the cap, and how many area codes are free?",
+        "expected": "$82 per area code per year up to a maximum of $22,626; the first five area codes are free.",
+        "answer": "(c) The annual fee, which must be paid by any person prior to obtaining access to the National Do Not Call Registry, is $82 for each area code of data accessed, up to a maximum of $22,626; provided, however, that there shall be no charge to any person for accessing the first five area codes of data, and provided further, that there shall be no charge to any person engaging in or causing others to engage in outbound telephone calls to consumers and who is accessing area codes of data in the National Do Not Call Registry if the person is permitted to access, but is not required to access, the National Do Not Call Registry under 47 CFR 64.1200, or any other Federal regulation or law. No person may participate in any arrangement to share the cost of accessing the National Do Not Call Registry, including any arrangement with any telemarketer or service provider to divide the costs to access the registry among various clients of that telemarketer or service provider.\n\n(d) Each person who pays, either directly or through another person, the annual fee set forth in paragraph (c) of this section, each person excepted under paragraph (c) from paying the annual fee, and each person excepted from paying an annual fee under \u00a7 310.4(b)(1)(iii)(B), will be provided a unique account number that will allow that person to access the registry data for the selected area codes at any time for the twelve month period beginning on the first day of the month in which the person paid the fee (\u201cthe annual period\u201d). To obtain access to additional area codes of data during the first six months of the annual period, each person required to pay the fee under paragraph (c) of this section must first pay $82 for each additional area code of data not initially selected. To obtain access to additional area codes of data during the second six months of the annual period, each person required to pay the fee under paragraph (c) of this section must first pay $41 for each additional area code of data not initially selected. The payment of the additional fee will permit the person to access the additional area codes of data for the remainder of the annual period.",
+        "cited": [
+          "16 CFR \u00a7 310.8(c)",
+          "16 CFR \u00a7 310.8(d)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "num-pentest",
+        "category": "Amounts and deadlines",
+        "question": "If a financial institution has no continuous monitoring, how often must it run penetration tests and vulnerability scans?",
+        "expected": "Penetration testing annually; vulnerability assessments at least every six months, and after material changes or circumstances that may materially affect the program.",
+        "answer": "(2) For information systems, the monitoring and testing shall include continuous monitoring or periodic penetration testing and vulnerability assessments. Absent effective continuous monitoring or other systems to detect, on an ongoing basis, changes in information systems that may create vulnerabilities, you shall conduct:",
+        "cited": [
+          "16 CFR \u00a7 314.4"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "num-computer-hourly",
+        "category": "Amounts and deadlines",
+        "question": "What hourly rate lets a programmer be exempt from overtime without a salary?",
+        "expected": "Not less than $27.63 an hour.",
+        "answer": "(f) Hourly rate for computer employees. In the case of computer employees, the compensation requirement also may be met by compensation on an hourly basis at a rate not less than $27.63 an hour, as provided in \u00a7 541.400(b).\n\n(b) The section 13(a)(1) exemption applies to any computer employee who is compensated on a salary or fee basis at not less than the level set forth in \u00a7 541.600. The section 13(a)(17) exemption applies to any computer employee compensated on an hourly basis at a rate of not less than $27.63 an hour. In addition, under either section 13(a)(1) or section 13(a)(17) of the Act, the exemptions apply only to computer employees whose primary duty consists of:",
+        "cited": [
+          "29 CFR \u00a7 541.600",
+          "29 CFR \u00a7 541.400"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "num-fmla-poster-fine",
+        "category": "Amounts and deadlines",
+        "question": "What's the maximum fine for deliberately not putting up the FMLA poster?",
+        "expected": "$216 for each separate offense.",
+        "answer": "(a) General notice. (1) Every employer covered by the FMLA is required to post and keep posted on its premises, in conspicuous places where employees are employed, a notice explaining the Act\u2019s provisions and providing information concerning the procedures for filing complaints of violations of the Act with the Wage and Hour Division. The notice must be posted prominently where it can be readily seen by employees and applicants for employment. The poster and the text must be large enough to be easily read and contain fully legible text. Electronic posting is sufficient to meet this posting requirement as long as it otherwise meets the requirements of this section. An employer that willfully violates the posting requirement may be assessed a civil money penalty by the Wage and Hour Division not to exceed $216 for each separate offense.",
+        "cited": [
+          "29 CFR \u00a7 825.300(a)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "num-hearing-request",
+        "category": "Amounts and deadlines",
+        "question": "How long does a hospital hit with a proposed HIPAA penalty have to ask for a hearing, and when is it presumed to have received the notice?",
+        "expected": "The request must be mailed within 90 days after receipt; receipt is presumed 5 days after the date of the notice.",
+        "answer": "(b) The request for a hearing must be made in writing signed by the respondent or by the respondent\u2019s attorney and sent by certified mail, return receipt requested, to the address specified in the notice of proposed determination. The request for a hearing must be mailed within 90 days after notice of the proposed determination is received by the respondent. For purposes of this section, the respondent\u2019s date of receipt of the notice of proposed determination is presumed to be 5 days after the date of the notice unless the respondent makes a reasonable showing to the contrary to the ALJ.\n\n(6) Instructions for responding to the notice, including a statement of the respondent\u2019s right to a hearing, a statement that failure to request a hearing within 90 days permits the imposition of the proposed penalty without the right to a hearing under \u00a7 160.504 or a right of appeal under \u00a7 160.548 of this part, and the address to which the hearing request must be sent.",
+        "cited": [
+          "45 CFR \u00a7 160.504",
+          "45 CFR \u00a7 160.420"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "num-days-away-cap",
+        "category": "Amounts and deadlines",
+        "question": "A worker has been off injured for nine months. Do we keep counting days on the 300 Log forever?",
+        "expected": "No. The count of days away (and/or job transfer or restriction) may be capped at 180 calendar days.",
+        "answer": "(viii) May I stop counting days if an employee who is away from work because of an injury or illness retires or leaves my company? Yes, if the employee leaves your company for some reason unrelated to the injury or illness, such as retirement, a plant closing, or to take another job, you may stop counting days away from work or days of restriction/job transfer. If the employee leaves your company because of the injury or illness, you must estimate the total number of days away or days of restriction/job transfer and enter the day count on the 300 Log.\n\n(ix) If a case occurs in one year but results in days away during the next calendar year, do I record the case in both years? No, you only record the injury or illness once. You must enter the number of calendar days away for the injury or illness on the OSHA 300 Log for the year in which the injury or illness occurred. If the employee is still away from work because of the injury or illness when you prepare the annual summary, estimate the total number of calendar days you expect the employee to be away from work, use this number to calculate the total for the annual summary, and then update the initial log entry later when the day count is known or reaches the 180-day cap.",
+        "cited": [
+          "29 CFR \u00a7 1904.7(b)(3)"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "num-safe-harbor-decision",
+        "category": "Amounts and deadlines",
+        "question": "Once a children's privacy safe harbor program application is filed, how long does the FTC have to decide?",
+        "expected": "180 days from the filing of the application.",
+        "answer": "(a) In general. Industry groups or other persons may apply to the Commission for approval of self-regulatory program guidelines (\u201csafe harbor programs\u201d). The application shall be filed with the Commission\u2019s Office of the Secretary. The Commission will publish in the FEDERAL REGISTER a document seeking public comment on the application. The Commission shall issue a written determination within 180 days of the filing of the application.\n\n(3) Maintain for a period not less than three years, and upon request make available to the Commission for inspection and copying:",
+        "cited": [
+          "16 CFR \u00a7 312.11",
+          "16 CFR \u00a7 312.11(d)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "para-dead-patients",
+        "category": "Plain-language paraphrase",
+        "question": "Do privacy protections for medical information end when the patient dies?",
+        "expected": "No. A covered entity must protect a deceased individual's protected health information for 50 years after death.",
+        "answer": "(5) Uses and disclosures when the individual is deceased. If the individual is deceased, a covered entity may disclose to a family member, or other persons identified in paragraph (b)(1) of this section who were involved in the individual\u2019s care or payment for health care prior to the individual\u2019s death, protected health information of the individual that is relevant to such person\u2019s involvement, unless doing so is inconsistent with any prior expressed preference of the individual that is known to the covered entity. [65 FR 82802, Dec. 28, 2000, as amended at 67 FR 53270, Aug. 14, 2002; 78 FR 5699, Jan. 25, 2013]\n\n(f) Standard: Deceased individuals. A covered entity must comply with the requirements of this subpart with respect to the protected health information of a deceased individual for a period of 50 years following the death of the individual.",
+        "cited": [
+          "45 CFR \u00a7 164.510(b)(5)",
+          "45 CFR \u00a7 164.502"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "para-cash-patient",
+        "category": "Plain-language paraphrase",
+        "question": "A patient paid for a test out of their own pocket and doesn't want their insurer told. Does the clinic have to go along with that?",
+        "expected": "Yes. The covered entity must agree to restrict disclosure to a health plan when the disclosure is for payment or health care operations, is not otherwise required by law, and concerns an item or service paid for in full by the individual or someone other than the health plan.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "fail"
+      },
+      {
+        "id": "para-inlaws",
+        "category": "Plain-language paraphrase",
+        "question": "Can I take FMLA leave to look after my mother-in-law?",
+        "expected": "No. The FMLA definition of parent does not include parents-in-law.",
+        "answer": "(4) The expectant mother is entitled to FMLA leave for incapacity due to pregnancy, for prenatal care, or for her own serious health condition following the birth of the child. Circumstances may require that FMLA leave begin before the actual date of birth of a child. An expectant mother may take FMLA leave before the birth of the child for prenatal care or if her condition makes her unable to work. The expectant mother is entitled to leave for incapacity due to pregnancy even though she does not receive treatment from a health care provider during the absence, and even if the absence does not last for more than three consecutive calendar days. For example, a pregnant employee may be unable to report to work because of severe morning sickness.\n\n(b) Equal application. The right to take leave under FMLA applies equally to male and female employees. A father, as well as a mother, can take family leave for the birth, placement for adoption, or foster care of a child.",
+        "cited": [
+          "29 CFR \u00a7 825.120(a)",
+          "29 CFR \u00a7 825.112"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "para-voice-search-child",
+        "category": "Plain-language paraphrase",
+        "question": "Our kids' app lets children search by speaking. Do we need a parent's permission first?",
+        "expected": "Not if only an audio file containing the child's voice is collected, with no other personal information, it is used solely to respond to the child's specific request, not disclosed, and deleted immediately afterwards.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "fail"
+      },
+      {
+        "id": "para-one-and-half-days",
+        "category": "Plain-language paraphrase",
+        "question": "A salaried manager skipped a day and a half for personal errands. How much can we dock?",
+        "expected": "Only one full day. Deductions for personal reasons can be made only for full-day absences.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "fail"
+      },
+      {
+        "id": "para-company-picnic-ball",
+        "category": "Plain-language paraphrase",
+        "question": "Someone tore a ligament playing in a voluntary baseball game run by the company's recreation program. Is that recordable?",
+        "expected": "No. An injury resulting solely from voluntary participation in a wellness program or a medical, fitness or recreational activity such as baseball is not considered work-related.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "fail"
+      },
+      {
+        "id": "para-tax-preparer",
+        "category": "Plain-language paraphrase",
+        "question": "I run a two-person tax return business. Does the financial data safeguards rule treat me as a financial institution?",
+        "expected": "Yes. An accountant or other tax preparation service in the business of completing income tax returns is a financial institution. (Some requirements do not apply below 5,000 consumers.)",
+        "answer": "(viii) An accountant or other tax preparation service that is in the business of completing income tax returns is a financial institution because tax preparation services is a financial activity listed in 12 CFR 225.28(b)(6)(vi) and referenced in section 4(k)(4)(G) of the Bank Holding Company Act, 12 U.S.C. 1843(k)(4)(G).\n\nNamely, this part applies to those \u201cfinancial institutions\u201d over which the Commission has rulemaking authority pursuant to section 501(b) of the Gramm-Leach-Bliley Act. An entity is a \u201cfinancial institution\u201d if its business is engaging in an activity that is financial in nature or incidental to such financial activities as described in section 4(k) of the Bank Holding Company Act of 1956, 12 U.S.C. 1843(k), which incorporates activities enumerated by the Federal Reserve Board in 12 CFR 225.28 and 225.86. The \u201cfinancial institutions\u201d subject to the Commission\u2019s enforcement authority are those that are not otherwise subject to the enforcement authority of another regulator under section 505 of the Gramm-Leach- Bliley Act, 15 U.S.C. 6805. More specifically, those entities include, but are not limited to, mortgage lenders, \u201cpay day\u201d lenders, finance companies, mortgage brokers, account servicers, check cashers, wire transferors, travel agencies operated in connection with financial services, collection agencies, credit counselors and other financial advisors, tax preparation firms, non-federally insured credit unions, investment advisors that are not required to register with the Securities and Exchange Commission, and entities acting as finders. They are referred to in this part as \u201cYou.\u201d This part applies to all",
+        "cited": [
+          "16 CFR \u00a7 314.2(h)(2)",
+          "16 CFR \u00a7 314.1(b)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "para-flu-fmla",
+        "category": "Plain-language paraphrase",
+        "question": "Does an ordinary cold count as a serious health condition for job-protected leave?",
+        "expected": "Ordinarily no, unless complications arise.",
+        "answer": "(d) Conditions for which cosmetic treatments are administered (such as most treatments for acne or plastic surgery) are not serious health conditions unless inpatient hospital care is required or unless complications develop. Ordinarily, unless complications arise, the common cold, the flu, ear aches, upset stomach, minor ulcers, headaches other than migraine, routine dental or orthodontia problems, periodontal disease, etc., are examples of conditions that do not meet the definition of a serious health condition and do not qualify for FMLA leave. Restorative dental or plastic surgery after an injury or removal of cancerous growths are serious health conditions provided all the other conditions of this regulation are met. Mental illness or allergies may be serious health conditions, but only if all the conditions of this section are met.\n\n(c) If an employee uses paid leave under circumstances which do not qualify as FMLA leave, the leave will not count against the employee\u2019s FMLA leave entitlement. For example, paid sick leave used for a medical condition which is not a serious health condition or serious injury or illness does not count against the employee\u2019s FMLA leave entitlement.",
+        "cited": [
+          "29 CFR \u00a7 825.113(d)",
+          "29 CFR \u00a7 825.207"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "tab-media-reuse",
+        "category": "Table lookup",
+        "question": "Which implementation specifications for device and media controls are marked (R) and which (A) in the Security Rule matrix?",
+        "expected": "Disposal and Media Re-use are required; Accountability and Data Backup and Storage are addressable.",
+        "answer": "Security Incident Procedures | 164.308(a)(6) | Response and Reporting (R)\nContingency Plan | 164.308(a)(7) | Data Backup Plan (R)\nContingency Plan | 164.308(a)(7) | Disaster Recovery Plan (R)\nContingency Plan | 164.308(a)(7) | Emergency Mode Operation Plan (R)\nContingency Plan | 164.308(a)(7) | Testing and Revision Procedure (A)\nContingency Plan | 164.308(a)(7) | Applications and Data Criticality Analysis (A)\nEvaluation | 164.308(a)(8) | (R)\nBusiness Associate Contracts and | 164.308(b)(1) | Written Contract or Other Arrangement (R) Other Arrangement.\nPhysical Safeguards\nFacility Access Controls | 164.310(a)(1) | Contingency Operations (A)\nFacility Access Controls | 164.310(a)(1) | Facility Security Plan (A)\nFacility Access Controls | 164.310(a)(1) | Access Control and Validation Procedures (A)\nFacility Access Controls | 164.310(a)(1) | Maintenance Records (A)\nWorkstation Use | 164.310(b) | (R)\nWorkstation Security | 164.310(c) | (R)\nDevice and Media Controls | 164.310(d)(1) | Disposal (R)\nDevice and Media Controls | 164.310(d)(1) | Media Re-use (R)\nDevice and Media Controls | 164.310(d)(1) | Accountability (A)\nDevice and Media Controls | 164.310(d)(1) | Data Backup and Storage (A)\nTechnical Safeguards (see \u00a7 164.312)\nAccess Control | 164.312(a)(1) | Unique User Identification (R)\n\nAccess Control | 164.312(a)(1) | Emergency Access Procedure (R)\nAccess Control | 164.312(a)(1) | Automatic Logoff (A)\nAccess Control | 164.312(a)(1) | Encryption and Decryption (A)\nAudit Controls | 164.312(b) | (R)\nIntegrity | 164.312(c)(1) | Mechanism to Authenticate Electronic Protected Health Information (A)\nPerson or Entity Authentication | 164.312(d) | (R)\nTransmission Security | 164.312(e)(1) | Integrity Controls (A)\nTransmission Security | 164.312(e)(1) | Encryption (A)",
+        "cited": [
+          "45 CFR Part 164, Appendix A"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "tab-florist",
+        "category": "Table lookup",
+        "question": "My flower shop has 25 staff. Do I have to keep OSHA injury records routinely?",
+        "expected": "Generally no. Florists (NAICS 4531) are on the list of partially exempt industries, although fatalities, hospitalizations, amputations and eye losses must still be reported and OSHA or BLS can ask in writing for records.",
+        "answer": "(6) Do I have to submit information if my establishment is partially exempt from keeping OSHA injury and illness records? If you are partially exempt from keeping injury and illness records under \u00a7\u00a7 1904.1 and/or 1904.2, then you do not have to routinely submit information under paragraphs (a)(1) and (2) of this section. You will have to submit information under paragraph (a)(3) of this section if OSHA informs you in writing that it will collect injury and illness information from you. If you receive such a notification, then you must keep the injury and illness records required by this part and submit information as directed.\n\n(a) Basic requirement. (1) If your company had 10 or fewer employees at all times during the last calendar year, you do not need to keep OSHA injury and illness records unless OSHA or the Bureau of Labor Statistics informs you in writing that you must keep records under \u00a7 1904.41 or \u00a7 1904.42. However, as required by \u00a7 1904.39, all employers covered by the OSH Act must report to OSHA any work-related incident that results in a fatality, the in-patient hospitalization of one or more employees, an employee amputation, or an employee loss of an eye.",
+        "cited": [
+          "29 CFR \u00a7 1904.41(b)",
+          "29 CFR \u00a7 1904.1"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "tab-contingency-required",
+        "category": "Table lookup",
+        "question": "Which parts of a HIPAA contingency plan are mandatory rather than addressable?",
+        "expected": "Data backup plan, disaster recovery plan and emergency mode operation plan are required.",
+        "answer": "(i) Contingency operations (Addressable). Establish (and implement as needed) procedures that allow facility access in support of restoration of lost data under the disaster recovery plan and emergency mode operations plan in the event of an emergency.\n\n(E) Applications and data criticality analysis (Addressable). Assess the relative criticality of specific applications and data in support of other contingency plan components.",
+        "cited": [
+          "45 CFR \u00a7 164.310",
+          "45 CFR \u00a7 164.308"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "tab-parking-lot",
+        "category": "Table lookup",
+        "question": "An employee's car was hit in the company parking lot as they arrived for work and they broke a wrist. Is it work-related for OSHA recordkeeping?",
+        "expected": "No. Injuries caused by a motor vehicle accident on a company parking lot or access road while commuting to or from work are excepted.",
+        "answer": "the establishment outside of the employee\u2019s assigned working hours.\n(vi) | The injury or illness is solely the result of personal grooming, self medication for a non-work-related condition, or is intentionally self-inflicted.\n(vii) | The injury or illness is caused by a motor vehicle accident and occurs on a company parking lot or company access road while the employee is commuting to or from work.\n(viii) | The illness is the common cold or flu (Note: contagious diseases such as tuberculosis, brucellosis, hepatitis A, or plague are considered work-related if the employee is infected at work).\n(ix) | The illness is a mental illness. Mental illness will not be considered work-related unless the employee voluntarily provides the employer with an opinion from a physician or other licensed health care professional with appropriate training and experience (psychiatrist, psychologist, psychiatric nurse practitioner, etc.) stating that the employee has a mental illness that is work-related.",
+        "cited": [
+          "29 CFR \u00a7 1904.5(b)(2)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "tab-naics-8122",
+        "category": "Table lookup",
+        "question": "What industry is NAICS code 8122 in OSHA's partially exempt list?",
+        "expected": "Death Care Services.",
+        "answer": "6115 | Technical and Trade Schools.\n6116 | Other Schools and Instruction.\n6117 | Educational Support Services.\n6211 | Offices of Physicians.\n6212 | Offices of Dentists.\nNAICS Code | Industry\n6213 | Offices of Other Health Practitioners.\n6214 | Outpatient Care Centers.\n6215 | Medical and Diagnostic Laboratories.\n6244 | Child Day Care Services.\n7114 | Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures.\n7115 | Independent Artists, Writers, and Performers.\n7213 | Rooming and Boarding Houses.\n7221 | Full-Service Restaurants.\n7222 | Limited-Service Eating Places.\n7224 | Drinking Places (Alcoholic Beverages).\n8112 | Electronic and Precision Equipment Repair and Maintenance.\n8114 | Personal and Household Goods Repair and Maintenance.\n8121 | Personal Care Services.\n8122 | Death Care Services.\n8131 | Religious Organizations.\n8132 | Grantmaking and Giving Services.\n8133 | Social Advocacy Organizations.\n8134 | Civic and Social Organizations.\n8139 | Business, Professional, Labor, Political, and Similar Organizations.\n[79 FR 56186, Sept. 18, 2014]\n\nNAICS Code | Industry\n4412 | Other Motor Vehicle Dealers.\n4431 | Electronics and Appliance Stores.\n4461 | Health and Personal Care Stores.\n4471 | Gasoline Stations.\n4481 | Clothing Stores.\nNAICS Code | Industry\n4482 | Shoe Stores.\n4483 | Jewelry, Luggage, and Leather Goods Stores.\n4511 | Sporting Goods, Hobby, and Musical Instrument Stores.\n4512 | Book, Periodical, and Music Stores.\n4531 | Florists.\n4532 | Office Supplies, Stationery, and Gift Stores.\n4812 | Nonscheduled Air Transportation.\n4861 | Pipeline Transportation of Crude Oil.\n4862 | Pipeline Transportation of Natural Gas.\n4869 | Other Pipeline Transportation.\n4879 | Scenic and Sightseeing Transportation, Other.\n4885 | Freight Transportation Arrangement.\n5111 | Newspaper, Periodical, Book, and Directory Publishers.\n5112 | Software Publishers.\n5121 | Motion Picture and Video Industries.\n5122 | Sound Recording Industries.\n5151 | Radio and Television Broadcasting.\n5172 | Wireless Telecommunications Carriers (except Satellite).\n5173 | Telecommunications Resellers.\n5179 | Other Telecommunications.\n5181 | Internet Service Providers and Web Search Portals.\n5182 | Data Processing, Hosting, and Related Services.\n5191 | Other Information Services.\n5211 | Monetary Authorities\u2014Central Bank.\n5221 | Depository Credit Intermediation.\n5222 | Nondepository Credit Intermediation.",
+        "cited": [
+          "29 CFR Part 1904, Appendix A"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "conf-amend-vs-access",
+        "category": "Look-alike rules",
+        "question": "A patient wants an error in their chart corrected. What is the deadline to act, and how long can it be extended?",
+        "expected": "60 days after receipt of the request for amendment, with one extension of no more than 30 days (not the 30-day access deadline).",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "fail"
+      },
+      {
+        "id": "conf-fatality-hours",
+        "category": "Look-alike rules",
+        "question": "How quickly must an employer report a workplace death to OSHA?",
+        "expected": "Within eight hours after the death.",
+        "answer": "(a) Basic requirement. (1) Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor.\n\n(2) How do I record a work-related injury or illness that results in the employee\u2019s death? You must record an injury or illness that results in death by entering a check mark on the OSHA 300 Log in the space for cases resulting in death. You must also report any work-related fatality to OSHA within eight (8) hours, as required by \u00a7 1904.39.",
+        "cited": [
+          "29 CFR \u00a7 1904.39(a)",
+          "29 CFR \u00a7 1904.7(b)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "conf-ftc-safeguards-notice",
+        "category": "Look-alike rules",
+        "question": "A mortgage broker loses unencrypted data on 700 customers. Whom must it notify under the Safeguards Rule, and by when?",
+        "expected": "The Federal Trade Commission, as soon as possible and no later than 30 days after discovery, because at least 500 consumers are involved.",
+        "answer": "(m) Notification event means acquisition of unencrypted customer information without the authorization of the individual to which the information pertains. Customer information is considered unencrypted for this purpose if the encryption key was accessed by an unauthorized person. Unauthorized acquisition will be presumed to include unauthorized access to unencrypted customer information unless you have reliable evidence showing that there has not been, or could not reasonably have been, unauthorized acquisition of such information.\n\n(xi) A mortgage broker is a financial institution because brokering loans is a financial activity listed in 12 CFR 225.28(b)(1) and referenced in section 4(k)(4)(F) of the Bank Holding Company Act, 12 U.S.C. 1843(k)(4)(F).",
+        "cited": [
+          "16 CFR \u00a7 314.2",
+          "16 CFR \u00a7 314.2(h)"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "conf-phr-media",
+        "category": "Look-alike rules",
+        "question": "A health-tracking app that isn't covered by HIPAA has a breach affecting 500 people in one state. Must it tell the news media?",
+        "expected": "Yes. Under the FTC Health Breach Notification Rule, prominent media outlets must be notified when 500 or more residents of a State are affected (HIPAA's threshold is more than 500).",
+        "answer": "(a) Standard. For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in \u00a7 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction.\n\n(c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site. [74 FR 42767, Aug. 24, 2009, as amended at 78 FR 5695, Jan. 25, 2013]",
+        "cited": [
+          "45 CFR \u00a7 164.406",
+          "45 CFR \u00a7 164.408"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "conf-media-hipaa-threshold",
+        "category": "Look-alike rules",
+        "question": "Exactly how many residents of a state must be affected before a hospital has to alert the press about a breach of patient data?",
+        "expected": "More than 500 residents of a State or jurisdiction.",
+        "answer": "(3) Notify prominent media outlets serving a State or jurisdiction, following the discovery of a breach of security, if the unsecured PHR identifiable health information of 500 or more residents of such State or jurisdiction is, or is reasonably believed to have been, acquired during such breach.\n\n(a) Standard. For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in \u00a7 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction.",
+        "cited": [
+          "16 CFR \u00a7 318.3(a)",
+          "45 CFR \u00a7 164.406"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "conf-willful-corrected",
+        "category": "Look-alike rules",
+        "question": "What is the penalty range per violation for HIPAA willful neglect that was fixed within 30 days?",
+        "expected": "$10,000 to $50,000 per violation as printed in \u00a7 160.404(b)(2)(iii), up to $1,500,000 for identical violations in a calendar year (before inflation adjustment).",
+        "answer": "(iii) For a violation in which it is established that the violation was due to willful neglect and was corrected during the 30-day period beginning on the first date the covered entity or business associate liable for the penalty knew, or, by exercising reasonable diligence, would have known that the violation occurred,\n\n(iv) For a violation in which it is established that the violation was due to willful neglect and was not corrected during the 30-day period beginning on the first date the covered entity or business associate liable for the penalty knew, or, by exercising reasonable diligence, would have known that the violation occurred,",
+        "cited": [
+          "45 CFR \u00a7 160.404(b)(2)",
+          "45 CFR \u00a7 160.404(b)"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "conf-airline-fmla",
+        "category": "Look-alike rules",
+        "question": "How many days of FMLA leave does an airline flight attendant get in a year for their own illness?",
+        "expected": "72 days during any 12-month period (not 12 workweeks as for other employees; 156 days for military caregiver leave).",
+        "answer": "(2) An eligible airline flight crew employee is entitled to 156 days of military caregiver leave during a single 12- month period to care for a covered servicemember with a serious injury or illness under \u00a7 825.112(a)(6). This entitlement is based on a uniform six-day workweek for all airline flight crew employees, regardless of time actually worked or paid, multiplied by the statutory 26-workweek entitlement for military caregiver leave.\n\n(a) Amount of leave. (1) An eligible airline flight crew employee is entitled to 72 days of FMLA leave during any 12-month period for one, or more, of the FMLA-qualifying reasons set forth in \u00a7\u00a7 825.112(a)(1)\u2013(5). This entitlement is based on a uniform six-day workweek for all airline flight crew employees, regardless of time actually worked or paid, multiplied by the statutory 12- workweek entitlement for FMLA leave. For example, if an employee took six weeks of leave for an FMLA-qualifying reason, the employee would use 36 days (6 days \u00d7 6 weeks) of the employee\u2019s 72-day entitlement.",
+        "cited": [
+          "29 CFR \u00a7 825.802(a)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "conf-samoa-salary",
+        "category": "Look-alike rules",
+        "question": "What minimum weekly salary applies to an exempt employee in American Samoa outside the federal government?",
+        "expected": "$380 per week.",
+        "answer": "(c) American Samoa. To qualify as an exempt executive, administrative, or professional employee under section 13(a)(1) of the Act, an employee in American Samoa employed by employers other than the Federal Government must be compensated on a salary basis at a rate of not less than $380 per week, exclusive of board, lodging or other facilities. Administrative and professional employees may also be paid on a fee basis, as defined in \u00a7 541.605.\n\n(b) Commonwealth of the Northern Mariana Islands, Guam, Puerto Rico, U.S. Virgin Islands. To qualify as an exempt executive, administrative, or professional employee under section 13(a)(1) of the Act, an employee in the Commonwealth of the Northern Mariana Islands, Guam, Puerto Rico, or the U.S. Virgin Islands employed by employers other than the Federal Government must be compensated on a salary basis at a rate of not less than $455 per week, exclusive of board, lodging or other facilities. Administrative and professional employees may also be paid on a fee basis, as defined in \u00a7 541.605.",
+        "cited": [
+          "29 CFR \u00a7 541.600"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "multi-small-institution",
+        "category": "Two pieces of evidence",
+        "question": "A credit union-style lender holds data on 3,000 consumers. Which Safeguards Rule duties is it excused from? Name what they cover.",
+        "expected": "Institutions with fewer than five thousand consumers are exempt from 314.4(b)(1) (written risk assessment), (d)(2) (continuous monitoring or annual penetration testing and vulnerability assessments), (h) (written incident response plan) and (i) (the Qualified Individual's written report to the board).",
+        "answer": "Section 314.4(b)(1), (d)(2), (h), and (i) do not apply to financial institutions that maintain customer information concerning fewer than five thousand consumers. [86 FR 70308, Dec. 9, 2021]",
+        "cited": [
+          "16 CFR \u00a7 314.6"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "multi-spouses-caregiver",
+        "category": "Two pieces of evidence",
+        "question": "A married couple work for the same company. How much FMLA leave can they be limited to together for bonding with a new baby, and how much if one is caring for an injured servicemember?",
+        "expected": "A combined 12 weeks in a 12-month period for birth/bonding, and a combined 26 workweeks in the single 12-month period when military caregiver leave is involved.",
+        "answer": "(3) Spouses who are eligible for FMLA leave and are employed by the same covered employer may be limited to a combined total of 12 weeks of leave during any 12-month period if the leave is taken for birth of the employee\u2019s son or daughter or to care for the child after birth, for placement of a son or daughter with the employee for adoption or foster care or to care for the child after placement, or to care for the employee\u2019s parent with a serious health condition. This limitation on the total weeks of leave applies to leave taken for the reasons specified as long as the spouses are employed by the same employer. It would apply, for example, even though the spouses are employed at two different worksites of an employer located more than 75 miles from each other, or by two different operating divisions of the same company. On the other hand, if one spouse is ineligible for FMLA leave, the other spouse would be entitled to a full 12 weeks of FMLA leave. Where spouses both use a portion of the total 12-week FMLA leave entitlement for either the birth of a child, for placement for adoption or foster care, or to care for a parent, the spouses would each be entitled to the difference between the amount he or she has taken individually and 12 weeks for FMLA leave for other purposes. For example,\n\n(f) Spouses who are eligible for FMLA leave and are employed by the same covered employer may be limited to a combined total of 26 workweeks of leave during the single 12-month period described in paragraph (e) of this section if the leave is taken for birth of the employee\u2019s son or daughter or to care for the child after birth, for placement of a son or daughter with the employee for adoption or foster care, or to care for the child after placement, to care for the employee\u2019s parent with a serious health condition, or to care for a covered servicemember with a serious injury or illness. This limitation on the total weeks of leave applies to leave taken for the reasons specified as long as the spouses are employed by the same employer. It would apply, for example, even though the spouses are employed at two different worksites of an employer located more than 75 miles from each other, or by two different operating divisions of the same company. On the other hand, if one spouse is ineligible for FMLA leave, the other spouse would be entitled to a full 26 workweeks of FMLA leave. [78 FR 8902, Feb. 6, 2013, as amended at 80 FR 10001, Feb. 25, 2015]",
+        "cited": [
+          "29 CFR \u00a7 825.120(a)(3)",
+          "29 CFR \u00a7 825.127(f)"
+        ],
+        "outcome": "pass"
+      },
+      {
+        "id": "multi-breach-threshold-timing",
+        "category": "Two pieces of evidence",
+        "question": "A clinic discovers two breaches in March: one affecting 40 patients and one affecting 900. When must each be reported to the Secretary of HHS?",
+        "expected": "The 900-person breach: contemporaneously with the individual notices, i.e. without unreasonable delay and within 60 calendar days of discovery. The 40-person breach: logged and reported not later than 60 days after the end of the calendar year.",
+        "answer": "(c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site. [74 FR 42767, Aug. 24, 2009, as amended at 78 FR 5695, Jan. 25, 2013]",
+        "cited": [
+          "45 CFR \u00a7 164.408"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "multi-retention-compare",
+        "category": "Two pieces of evidence",
+        "question": "Compare how long employers must keep OSHA 300 Logs with how long they must keep FMLA records.",
+        "expected": "OSHA 300 Logs: five years following the end of the calendar year they cover. FMLA records: no less than three years.",
+        "answer": "(a) Basic requirement. You must keep a separate OSHA 300 Log for each establishment that is expected to be in operation for one year or longer.\n\n(b) No particular order or form of records is required. These regulations establish no requirement that any employer revise its computerized payroll or personnel records systems to comply. However, employers must keep the records specified by these regulations for no less than three years and make them available for inspection, copying, and transcription by representatives of the Department of Labor upon request. The records may be maintained and preserved on microfilm or other basic source document of an automated data processing memory provided that adequate projection or viewing equipment is available, that the reproductions are clear and identifiable by date or pay period, and that extensions or transcriptions of the information required herein can be and are made available upon request. Records kept in computer form must be made available for transcription or copying.",
+        "cited": [
+          "29 CFR \u00a7 1904.30",
+          "29 CFR \u00a7 825.500"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-osha-fine",
+        "category": "Unanswerable",
+        "question": "What is the maximum fine OSHA can impose for failing to report a workplace fatality?",
+        "expected": "Not in the corpus. Part 1904 sets the reporting duty but not the penalty amounts.",
+        "answer": "(a) Basic requirement. (1) Within eight (8) hours after the death of any employee as a result of a work-related incident, you must report the fatality to the Occupational Safety and Health Administration (OSHA), U.S. Department of Labor.\n\nIn addition to \u00a7 1904.35, section 11(c) of the OSH Act also prohibits you from discriminating against an employee for reporting a work-related fatality, injury, or illness. That provision of the Act also protects the employee who files a safety and health complaint, asks for access to the part 1904 records, or otherwise exercises any rights afforded by the OSH Act. [81 FR 29692, May 12, 2016]",
+        "cited": [
+          "29 CFR \u00a7 1904.39(a)",
+          "29 CFR \u00a7 1904.36"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-phr-fine-amount",
+        "category": "Unanswerable",
+        "question": "How many dollars per violation can the FTC fine a company for breaking the Health Breach Notification Rule?",
+        "expected": "Not in the corpus. Part 318 points to \u00a7 1.98 for inflation-adjusted amounts, which is not included.",
+        "answer": "Any violation of this part shall be treated as a violation of a rule promulgated under section 18 of the Federal Trade Commission Act, 15 U.S.C. 57a, regarding unfair or deceptive acts or practices, and thus subject to civil penalties (as adjusted for inflation pursuant to \u00a7 1.98 of this chapter), and the Commission will enforce this part in the same manner, by the same means, and with the same jurisdiction, powers, and duties as are available to it pursuant to the Federal Trade Commission Act, 15 U.S.C. 41 et seq.\n\n(c) Notice to FTC. Vendors of personal health records and PHR related entities shall provide notice to the Federal Trade Commission following the discovery of a breach of security, as described in \u00a7 318.4(b) (regarding timing of notice to FTC). If the breach involves the unsecured PHR identifiable health information of fewer than 500 individuals, the vendor of personal health records or PHR related entity may maintain a log of any such breach and submit such a log annually to the Federal Trade Commission as described in \u00a7 318.4(b) (regarding timing of notice to FTC), documenting breaches from the preceding calendar year. All notices pursuant to this paragraph (c) shall be provided according to instructions at the Federal Trade Commission\u2019s website.",
+        "cited": [
+          "16 CFR \u00a7 318.7",
+          "16 CFR \u00a7 318.5"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-paid-leave-state",
+        "category": "Unanswerable",
+        "question": "How many weeks of paid family leave does California give new parents?",
+        "expected": "Not in the corpus, which has only federal regulations; FMLA leave is generally unpaid.",
+        "answer": "On the other hand, if one spouse is ineligible for FMLA leave, the other spouse would be entitled to a full 12 weeks of FMLA leave. Where the spouses both use a portion of the total 12-week FMLA leave entitlement for either the birth of a child, for placement for adoption or foster care, or to care for a parent, the spouses would each be entitled to the difference between the amount he or she has taken individually and 12 weeks for FMLA leave for other purposes. For example, if each spouse took six weeks of leave to care for a parent, each could use an additional six weeks due to his or her own serious health condition or to care for a child with a serious health condition. See also \u00a7 825.127(d). [78 FR 8902, Feb. 6, 2013, as amended at 80 FR 10001, Feb. 25, 2015]\n\n(b) Same employer limitation. Spouses who are eligible for FMLA leave and are employed by the same covered employer may be limited to a combined total of 12 weeks of leave during any 12-month period if the leave is taken to care for the employee\u2019s parent with a serious health condition, for the birth of the employee\u2019s son or daughter or to care for the child after the birth, or for placement of a son or daughter with the employee for adoption or foster care or to care for the child after placement. This limitation on the total weeks of leave applies to leave taken for the reasons specified as long as the spouses are employed by the same employer. It would apply, for example, even though the spouses are employed at two different worksites of an employer located more than 75 miles from each other, or by two different operating divisions of the same company.",
+        "cited": [
+          "29 CFR \u00a7 825.201(b)",
+          "29 CFR \u00a7 825.201"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-overtime-multiplier-double",
+        "category": "Unanswerable",
+        "question": "Do federal rules require double pay for working on Thanksgiving?",
+        "expected": "Not in the corpus. No included part addresses holiday premium pay requirements.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "pass"
+      },
+      {
+        "id": "no-164-316-encryption-algorithm",
+        "category": "Unanswerable",
+        "question": "Which encryption algorithm and key length does the HIPAA Security Rule require for data at rest?",
+        "expected": "The rule does not name any algorithm or key length.",
+        "answer": "(3) Protect by encryption all customer information held or transmitted by you both in transit over external networks and at rest. To the extent you determine that encryption of customer information, either in transit over external networks or at rest, is infeasible, you may instead secure such customer information using effective alternative compensating controls reviewed and approved by your Qualified Individual;\n\nEncryption means the use of an algorithmic process to transform data into a form in which there is a low probability of assigning meaning without use of a confidential process or key.",
+        "cited": [
+          "16 CFR \u00a7 314.4(c)",
+          "45 CFR \u00a7 164.304"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-nonexistent-section",
+        "category": "Unanswerable",
+        "question": "What does 45 CFR 164.599 require?",
+        "expected": "There is no such section in the corpus.",
+        "answer": "(ii) A covered entity must designate a contact person or office who is responsible for receiving complaints under this section and who is able to provide further information about matters covered by the notice required by \u00a7 164.520.\n\n(a)(1) Standard: Business associate contracts or other arrangements. The contract or other arrangement required by \u00a7 164.308(b)(3) must meet the requirements of paragraph (a)(2)(i), (a)(2)(ii), or (a)(2)(iii) of this section, as applicable.",
+        "cited": [
+          "45 CFR \u00a7 164.530",
+          "45 CFR \u00a7 164.314(a)"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-coppa-application-fee",
+        "category": "Unanswerable",
+        "question": "What fee does the FTC charge to apply for approval as a children's privacy safe harbor program?",
+        "expected": "Not in the corpus. Section 312.11 describes the application but states no fee.",
+        "answer": "(a) In general. Industry groups or other persons may apply to the Commission for approval of self-regulatory program guidelines (\u201csafe harbor programs\u201d). The application shall be filed with the Commission\u2019s Office of the Secretary. The Commission will publish in the FEDERAL REGISTER a document seeking public comment on the application. The Commission shall issue a written determination within 180 days of the filing of the application.\n\n(c) Request for Commission approval of self-regulatory program guidelines. A proposed safe harbor program\u2019s request for approval shall be accompanied by the following:",
+        "cited": [
+          "16 CFR \u00a7 312.11"
+        ],
+        "outcome": "fail"
+      },
+      {
+        "id": "no-texting-rules",
+        "category": "Unanswerable",
+        "question": "What are the TCPA damages per unsolicited text message?",
+        "expected": "Not in the corpus. The TCPA is a separate statute with FCC rules at 47 CFR part 64.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "pass"
+      },
+      {
+        "id": "no-osha-ladder",
+        "category": "Unanswerable",
+        "question": "At what height does OSHA require fall protection for construction workers?",
+        "expected": "Not in the corpus. That is 29 CFR part 1926; only the recordkeeping part 1904 is included.",
+        "answer": "I don't know. No passage matches this question closely.",
+        "cited": [],
+        "outcome": "pass"
+      },
+      {
+        "id": "no-hipaa-breach-ceo",
+        "category": "Unanswerable",
+        "question": "How much did Anthem pay to settle its HIPAA breach case?",
+        "expected": "Not in the corpus, which contains regulations and no enforcement cases.",
+        "answer": "(A) In the amount of less than $10,000 or more than $50,000 for each violation; or\n\n(A) In the amount of less than $1,000 or more than $50,000 for each violation; or",
+        "cited": [
+          "45 CFR \u00a7 160.404(b)(2)"
+        ],
+        "outcome": "fail"
+      }
     ],
-    "latency_ms_p50": 4512.8,
+    "latency_ms_p50": 4068.9,
     "usage": {},
     "judge_usage": {}
   }

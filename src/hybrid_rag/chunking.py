@@ -279,6 +279,28 @@ def _table_header(lines: Sequence[Line], section_start: int, start: int) -> str:
     return " ".join(line.text for line in lines[i:end])
 
 
+def paragraph_spans(doc: Document) -> dict[str, tuple[str, int, int]]:
+    """Section and paragraph numbers, lower-cased, to the citation as printed and the
+    paragraph's lines, sub-paragraphs included."""
+    spans: dict[str, tuple[str, int, int]] = {}
+    for section in _sections(doc):
+        if not section.number:
+            continue
+        spans.setdefault(
+            section.number.lower(), (_cite(doc, section, ()), section.start, section.end)
+        )
+        paragraphs = _paragraphs(doc, section)
+        for n, p in enumerate(paragraphs):
+            for path in filter(None, (p.path, p.inner)):
+                end = next(
+                    (q.start for q in paragraphs[n + 1 :] if tuple(q.path[: len(path)]) != path),
+                    section.end,
+                )
+                key = section.number + "".join(f"({x})" for x in path)
+                spans.setdefault(key.lower(), (_cite(doc, section, path), p.start, end))
+    return spans
+
+
 def structure_chunks(doc: Document, max_chars: int = 1500) -> list[Chunk]:
     chunks: list[Chunk] = []
     for section in _sections(doc):

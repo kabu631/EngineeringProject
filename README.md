@@ -15,10 +15,10 @@ _75 hand-labelled questions, scored on the 48 in the held-out `test` split · 9 
 | Configuration | Recall@6 (95% CI) | Hit@1 | MRR | nDCG@20 | p50 latency |
 |---|---:|---:|---:|---:|---:|
 | BM25 only | 76% (63–89) | 47% | 0.59 | 0.64 | <1 ms |
-| Vector only | 76% (63–89) | 50% | 0.60 | 0.66 | 11 ms |
+| Vector only | 76% (63–89) | 50% | 0.60 | 0.66 | 9 ms |
 | Hybrid (RRF) | 82% (68–92) | 50% | 0.64 | 0.72 | 11 ms |
-| **Hybrid + rerank (serving)** | 87% (76–97) | 63% | 0.74 | 0.79 | 851 ms |
-| Hybrid + rerank, fixed-size chunks | 76% (63–89) | 50% | 0.63 | 0.69 | 941 ms |
+| **Hybrid + rerank (serving)** | 87% (76–97) | 63% | 0.74 | 0.79 | 842 ms |
+| Hybrid + rerank, fixed-size chunks | 76% (63–89) | 50% | 0.63 | 0.69 | 850 ms |
 
 Recall@6 by question type:
 
@@ -82,10 +82,26 @@ docker run -p 8000:8000 -e ANTHROPIC_API_KEY -e RAG_ANSWER_MODEL hybrid-rag
 | Rerank | A MiniLM cross-encoder scores the top 20 in 400-character windows; a chunk scores as its best window. A paragraph the question cites by number always goes first. | [`retrieval.py`](src/hybrid_rag/retrieval.py) |
 | Answer | Claude gets the top 6 chunks as documents with one block per printed line, so the API's citations point at exact lines. | [`generation.py`](src/hybrid_rag/generation.py) |
 | Check | The answer is withheld if nothing relevant was found, if the model finds the evidence insufficient, or if it cites nothing. Figures that are not in the sources are flagged. | [`pipeline.py`](src/hybrid_rag/pipeline.py) |
+| Warn | A citation to text that is printed but struck down or superseded gets a dated notice with a source. | [`notices.py`](src/hybrid_rag/notices.py) |
 
-The API is small: `POST /api/ask`, `POST /api/search`, `GET /api/evals`, and
-`GET /api/documents/{id}/pages/{n}.png`, which returns the printed page with the cited lines
-highlighted.
+On the page you can limit the search to one regulation, see each citation highlighted in the printed
+PDF, copy an answer with its citations, share a link to a question, and open every eval question with
+its answer, misses first.
+
+The API is small: `POST /api/ask`, `POST /api/search` (both take `doc_ids` to limit the search),
+`POST /api/feedback`, `GET /api/evals`, and `GET /api/documents/{id}/pages/{n}.png`, which returns the
+printed page with the cited lines highlighted.
+
+## Running it for other people
+
+- **Sign-in is not included.** Put the app behind your own login or proxy before it leaves your
+  network: every question costs money once Claude is on.
+- **Rate limit:** 30 requests a minute per client IP (`RAG_RATE_LIMIT_PER_MINUTE`), counted per server
+  process. Behind a proxy, set `FORWARDED_ALLOW_IPS` to the proxy's address, or all visitors share one
+  limit.
+- **Feedback** goes to `data/feedback.jsonl` (`RAG_FEEDBACK_PATH`) with the question and answer text.
+  In Docker, point it at a mounted volume to keep it. Answers marked unhelpful are good candidates for
+  new eval questions.
 
 ## How it is evaluated
 
@@ -114,8 +130,10 @@ CI reruns the free part on every pull request and fails if a metric drops below
 ## Limits
 
 - **Not legal advice, and not always the law in force.** Answers follow the printed edition: 2026 for
-  16 CFR, 2025 for 29 and 45 CFR. The 29 CFR part 541 text prints 2024 salary thresholds that a
-  federal court vacated in November 2024.
+  16 CFR, 2025 for 29 and 45 CFR. Notices cover three known gaps: the vacated 2024 overtime salary
+  thresholds, the vacated HIPAA reproductive health care amendments, and HIPAA penalty amounts before
+  inflation adjustment. They are written by hand in the manifest, were checked against secondary
+  sources only, and are not a complete list.
 - **Small test set.** With 48 questions the intervals are wide. Differences of a few points between
   rows are not significant.
 - **The questions were written by an AI from the source text** and need review by someone who knows

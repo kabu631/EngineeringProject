@@ -1,7 +1,7 @@
 """BM25 + vector search -> reciprocal rank fusion -> cross-encoder rerank."""
 
 import time
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from typing import Literal
 
 from .encoders import Embedder, Reranker
@@ -62,19 +62,21 @@ class Retriever:
         k: int,
         mode: Mode = "hybrid_rerank",
         timings: dict[str, float] | None = None,
+        doc_ids: Collection[str] | None = None,
     ) -> list[Hit]:
         timings = {} if timings is None else timings
         pool = max(k, self.candidates)
+        allowed = self.index.in_documents(doc_ids) if doc_ids else None
         bm25: list[tuple[int, float]] = []
         vector: list[tuple[int, float]] = []
 
         if mode != "vector":
             t = time.perf_counter()
-            bm25 = self.index.bm25.search(query, pool)
+            bm25 = self.index.bm25.search(query, pool, allowed)
             timings["bm25"] = (time.perf_counter() - t) * 1000
         if mode != "bm25":
             t = time.perf_counter()
-            vector = self.index.vector_search(self.embedder.query(query), pool)
+            vector = self.index.vector_search(self.embedder.query(query), pool, allowed)
             timings["vector"] = (time.perf_counter() - t) * 1000
 
         if mode == "bm25":
@@ -95,7 +97,7 @@ class Retriever:
         ]
         if mode == "hybrid_rerank" and hits:
             t = time.perf_counter()
-            named = set(self.index.named_in(query))
+            named = {i for i in self.index.named_in(query) if allowed is None or allowed[i]}
             missing = named - {i for i, _ in ranked}
             hits += [Hit(self.index.chunks[i], 0.0) for i in sorted(missing)]
             named_ids = {self.index.chunks[i].chunk_id for i in named}

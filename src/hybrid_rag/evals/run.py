@@ -122,6 +122,25 @@ class EvalHarness:
         return summarise_answers(rows, {c.id: c for c in cases}, generator.name, judge)
 
 
+def _published(row: dict, case: Case) -> dict:
+    metrics = row.get("metrics", {})
+    if "error" in row:
+        outcome = "error"
+    elif case.answerable:
+        outcome = "pass" if metrics["key_facts"] and metrics["cites_evidence"] else "fail"
+    else:
+        outcome = "pass" if metrics["abstained"] else "fail"
+    return {
+        "id": case.id,
+        "category": CATEGORIES[case.category],
+        "question": case.question,
+        "expected": case.expected_answer,
+        "answer": row.get("answer", ""),
+        "cited": list(dict.fromkeys(c["citation"] for c in row.get("citations", []))),
+        "outcome": outcome,
+    }
+
+
 def summarise_answers(rows: list[dict], cases: dict[str, Case], generator: str, judge) -> dict:
     scored = [r for r in rows if "error" not in r]
     answerable = [r for r in scored if cases[r["case"]].answerable]
@@ -154,12 +173,8 @@ def summarise_answers(rows: list[dict], cases: dict[str, Case], generator: str, 
         "n": len(rows),
         "errors": len(rows) - len(scored),
         "metrics": metrics,
-        "failures": [
-            r["case"]
-            for r in scored
-            if r["metrics"].get("key_facts") == 0
-            or (not cases[r["case"]].answerable and not r["metrics"]["abstained"])
-        ],
+        # Every question with its outcome, so readers can judge the failures for themselves.
+        "cases": [_published(r, cases[r["case"]]) for r in rows],
         "latency_ms_p50": totals[len(totals) // 2] if totals else None,
         "usage": dict(usage),
         "judge_usage": dict(judge.llm.usage) if judge else {},

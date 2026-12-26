@@ -2,6 +2,7 @@
 
 import logging
 import time
+from collections.abc import Collection
 
 from .config import Settings
 from .encoders import CrossEncoderReranker, FastEmbedder
@@ -14,6 +15,7 @@ from .generation import (
     unsupported_numbers,
 )
 from .index import Index, load_index
+from .notices import Notices
 from .retrieval import Retriever
 from .types import Answer, Segment
 
@@ -58,6 +60,7 @@ class Pipeline:
         self.settings = settings
         self.retriever = retriever
         self.generator = generator
+        self.notices = Notices.from_manifest(settings.corpus_dir)
 
     @classmethod
     def from_settings(cls, settings: Settings) -> "Pipeline":
@@ -77,14 +80,16 @@ class Pipeline:
     def index(self) -> Index:
         return self.retriever.index
 
-    def ask(self, question: str) -> Answer:
+    def ask(self, question: str, doc_ids: Collection[str] | None = None) -> Answer:
         timings: dict[str, float] = {}
         started = time.perf_counter()
-        hits = self.retriever.search(question, self.settings.top_k, timings=timings)
+        hits = self.retriever.search(
+            question, self.settings.top_k, timings=timings, doc_ids=doc_ids
+        )
 
         def finish(segments, reason=None, usage=None, warnings=()) -> Answer:
             timings["total"] = (time.perf_counter() - started) * 1000
-            return Answer(
+            answer = Answer(
                 question=question,
                 segments=segments,
                 abstained=reason is not None,
@@ -95,11 +100,14 @@ class Pipeline:
                 timings_ms={k: round(v, 1) for k, v in timings.items()},
                 usage=usage or {},
             )
+            answer.notices = self.notices.for_citations(self.index.documents, answer.citations)
+            return answer
 
         # Gate 1: nothing relevant was retrieved, so there is nothing to ground an answer in.
         if not hits or not (hits[0].named or hits[0].score >= self.settings.min_rerank_score):
-            return finish(_abstain("Nothing in the indexed regulations matches this question."),
-                          "no_evidence")  # fmt: skip
+            scope = "selected" if doc_ids else "indexed"
+            message = f"Nothing in the {scope} regulations matches this question."
+            return finish(_abstain(message), "no_evidence")
 
         t = time.perf_counter()
         try:

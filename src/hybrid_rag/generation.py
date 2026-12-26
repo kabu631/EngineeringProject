@@ -7,11 +7,13 @@ from typing import Protocol
 from .chunking import join_lines
 from .encoders import Reranker
 from .index import Index
+from .lexical import citations
 from .types import Citation, Document, Hit, Segment
 
 log = logging.getLogger(__name__)
 
 ABSTAIN_PREFIX = "I don't know"
+MAX_QUOTED_LINES = 40
 
 SYSTEM_PROMPT = f"""\
 You answer questions about US federal regulations for compliance staff. The documents in the user \
@@ -160,8 +162,20 @@ class ExtractiveGenerator:
                 starts.append(i)
         return [(hit, a, b) for a, b in zip(starts, [*starts[1:], hit.chunk.end], strict=True)]
 
+    def _cited_paragraphs(self, question: str, named: list[Hit]) -> list[Citation]:
+        """The very paragraphs the question cites by number, unless they run too long to quote."""
+        found = []
+        for number in citations(question):
+            for doc_id in dict.fromkeys(h.chunk.doc_id for h in named):
+                span = self._index.cited_span(doc_id, number)
+                if span and span[2] - span[1] <= MAX_QUOTED_LINES:
+                    found.append(make_citation(self._index.documents[doc_id], *span))
+        return found[: self._passages]
+
     def generate(self, question: str, hits: list[Hit]) -> tuple[list[Segment], dict[str, int]]:
         named = [h for h in hits if h.named]
+        if exact := self._cited_paragraphs(question, named):
+            return [Segment(c.quote + "\n\n", [c]) for c in exact], {}
         spans = [span for hit in named or hits for span in self._candidates(hit)]
         citations = [
             make_citation(self._index.documents[h.chunk.doc_id], h.chunk.citation, a, b)

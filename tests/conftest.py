@@ -86,8 +86,20 @@ def index(doc):
 
 
 @pytest.fixture
+def two_rules(doc):
+    """The same rule published twice, as part 1 and part 2."""
+    rows = [
+        (ln.text.replace("§ 1.", "§ 2."), "b" * ln.bold + "p" * ln.para_start) for ln in doc.lines
+    ]
+    docs = [doc, make_doc(rows, "99-cfr-2", "2")]
+    chunks = [c for d in docs for c in structure_chunks(d, max_chars=460)]
+    return Index(docs, chunks, _normalise(HashEmbedder().passages([c.index_text for c in chunks])))
+
+
+@pytest.fixture
 def settings(tmp_path):
     return Settings(
         _env_file=None, evals_dir=tmp_path, index_dir=tmp_path / "index",
+        feedback_path=tmp_path / "feedback.jsonl",
         generator="extractive", min_rerank_score=-1.5, extractive_min_score=0.0,
     )  # fmt: skip
