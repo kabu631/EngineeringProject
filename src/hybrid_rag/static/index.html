@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer}
 .ref{font-size:13px;line-height:1;min-width:24px;height:24px;padding:0 6px;margin-left:3px;border:1px solid var(--accent);border-radius:6px;background:none;color:var(--accent);font-weight:600;vertical-align:2px}
 .ref:hover,.ref[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .warn{color:var(--warn);font-size:15px}
-.dated{border:1px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:15px}.dated b{color:var(--warn);display:block}.dated a,footer a{color:var(--accent)}
+.dated{border:1px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:15px}.dated b{color:var(--warn);display:block}.dated a,#demo-note a{color:var(--accent)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0;font-size:14px}
 .actions button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:8px 12px}
 .actions button:hover{border-color:var(--accent)}.actions input{height:40px;font-size:14px;flex:1 1 200px}
@@ -83,6 +83,7 @@ aside details summary,#result summary{padding:12px 0}.plot+p{margin-top:16px}.no
 <main>
   <h1>Ask the Code of Federal Regulations</h1>
   <p class="muted" id="corpus">Every answer cites the exact lines it came from, or says it doesn't know.</p>
+  <p class="small" id="demo-note" hidden>This demo runs entirely in your browser and your questions stay on your device. Trying it downloads about 80 MB of search models. <a href="https://github.com/kabu631/EngineeringProject">Source code and how it works</a></p>
   <form id="ask"><input id="question" name="question" autocomplete="off" required minlength="3" maxlength="1000" aria-label="Question" placeholder="Ask about a deadline, amount or requirement"><button class="go" id="go">Ask</button><label>Search in <select id="scope"><option value="">All regulations</option></select></label></form>
   <div class="examples" id="examples"></div>
   <section id="result" aria-live="polite" hidden></section>
@@ -95,28 +96,35 @@ aside details summary,#result summary{padding:12px 0}.plot+p{margin-top:16px}.no
 </aside>
 </div>
 <div id="tip" hidden></div>
+<script type="application/json" id="examples-data">[
+  "What does 45 CFR 164.312(a)(2)(iii) require?",
+  "What is the minimum weekly salary for an exempt executive employee?",
+  "What rate lets a programmer be exempt from overtime when paid by the hour?",
+  "What is the maximum fine OSHA can impose?"
+]</script>
+<!-- demo -->
 <script>
 {
 const $=id=>document.getElementById(id);
 // Everything from the API goes in as text nodes, never as markup.
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
-const api=async(path,body)=>{
+// Set only in the static demo, where search runs in this page and there is no server.
+const demo=globalThis.ragBackend;
+const api=demo?.api??(async(path,body)=>{
   const r=await fetch(path,body&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:`The request failed (${r.status}).`);
-  return data};
+  return data});
+const pageImage=demo?.pageImage??(async(doc,page,start,end,focus)=>`/api/documents/${encodeURIComponent(doc)}/pages/${page}.png?start=${start}&end=${end}&focus=${focus}`);
 
-const EXAMPLES=[
-  'What does 45 CFR 164.312(a)(2)(iii) require?',
-  'A worker lost a fingertip in a press. How long do we have to tell OSHA?',
-  'What rate lets a programmer be exempt from overtime when paid by the hour?',
-  'What is the maximum fine OSHA can impose?'];
+const EXAMPLES=JSON.parse($('examples-data').textContent);
 $('examples').append(...EXAMPLES.map(q=>el('button',{type:'button',textContent:q,onclick(){$('question').value=q;$('ask').requestSubmit()}})));
 
 const where=c=>c.page_start===c.page_end
   ?`page ${c.page_start}, ${c.line_start===c.line_end?`line ${c.line_start}`:`lines ${c.line_start}–${c.line_end}`}`
   :`page ${c.page_start}, line ${c.line_start} to page ${c.page_end}, line ${c.line_end}`;
 
+$('demo-note').hidden=!demo;
 let asked=0;
 $('ask').onsubmit=async e=>{
   e.preventDefault();
@@ -124,7 +132,8 @@ $('ask').onsubmit=async e=>{
   const scope=$('scope').value;
   history.replaceState(null,'',`?${new URLSearchParams({q:question,...(scope&&{in:scope})})}`);
   $('go').disabled=true;out.hidden=false;$('viewer').hidden=true;
-  out.replaceChildren(el('p',{className:'muted',textContent:'Searching the regulations'}));
+  const status=el('p',{className:'muted',textContent:'Searching the regulations'});
+  out.replaceChildren(status);demo?.onProgress(t=>status.textContent=t);
   try{const a=await api('/api/ask',{question,doc_ids:scope?[scope]:[]});if(turn===asked)showAnswer(a)}
   catch(err){if(turn===asked)out.replaceChildren(el('p',{className:'warn',textContent:err.message}))}
   finally{if(turn===asked)$('go').disabled=false}
@@ -140,9 +149,9 @@ function showAnswer(a){
     text.append(s.text.slice(body.length));
   }
   const kids=[...(a.notices??[]).map(n=>el('div',{className:'dated'},el('b',{textContent:'Check before relying on this'}),n.text+' ',el('a',{href:n.source,target:'_blank',rel:'noopener',textContent:'Source'}),` (noted ${n.noted})`)),text,
-    a.generator==='extractive'?el('p',{className:'muted small notice',textContent:a.abstained?'No language model is configured, so it answers only when a passage matches closely.':'No language model is configured, so this quotes the closest passages word for word.'}):null,...a.warnings.map(w=>el('p',{className:'warn',textContent:`Check this: ${w}`}))];
+    a.generator==='extractive'?el('p',{className:'muted small notice',textContent:(demo?'This demo has no language model':'No language model is configured')+(a.abstained?', so it answers only when a passage matches closely.':', so it quotes the closest passages word for word.')}):null,...a.warnings.map(w=>el('p',{className:'warn',textContent:`Check this: ${w}`}))];
   if(a.citations.length)kids.push(el('h3',{textContent:'Sources'}),el('ol',{className:'sources'},...a.citations.map((c,i)=>el('li',{},el('button',{type:'button',onclick:()=>openSource(c)},el('b',{textContent:`${i+1}. ${c.citation}`}),el('span',{className:'muted small',textContent:`  ${where(c)}`}))))));
-  kids.push(el('details',{},el('summary',{className:'small muted',textContent:`How it was found: ${a.retrieved.length} passages, ${(a.timings_ms.total/1000).toFixed(1)} s`}),
+  kids.push(el('details',{},el('summary',{className:'small muted',textContent:`How it was found: ${a.retrieved.length} passages${a.saved?'':`, ${(a.timings_ms.total/1000).toFixed(1)} s`}`}),
     el('div',{className:'scroll'},table(['Passage','BM25 rank','Vector rank','Rerank score'],a.retrieved.map(h=>[h.citation,h.bm25_rank??'not found',h.vector_rank??'not found',h.score.toFixed(2)])))));
   kids.push(actions(a));
   $('result').replaceChildren(...kids.filter(Boolean));
@@ -161,6 +170,7 @@ function actions(a){
     const why=el('input',{maxLength:1000,placeholder:'What was wrong? (optional)',ariaLabel:'What was wrong?'});
     row.replaceChildren(copy,why,el('button',{type:'button',textContent:'Send',onclick:()=>vote(false,why.value)}));why.focus()}});
   if(a.abstained)copy.hidden=true;
+  if(demo){row.append(copy);row.hidden=copy.hidden;return row} // no server to save feedback on
   row.append(copy,el('span',{className:'muted',textContent:'Did this help?'}),el('button',{type:'button',textContent:'Yes',onclick:()=>vote(true)}),no);
   return row;
 }
@@ -173,14 +183,14 @@ async function openSource(c){
   try{
     const d=await api(`${path}/lines?start=${c.start}&end=${c.end}`);
     if(turn!==opened)return;
-    const src=`${path}/pages/${c.page_start}.png?start=${c.start}&end=${c.end}`;
-    const img=el('img',{alt:`Page ${c.page_start} of ${d.citation} with the cited lines highlighted`,src:src+'&focus=true'});
-    const whole=el('button',{type:'button',textContent:'Show the whole page',onclick(){img.src=src;whole.remove()}});
+    const draw=async focus=>{img.src=await pageImage(c.doc_id,c.page_start,c.start,c.end,focus)};
+    const img=el('img',{alt:`Page ${c.page_start} of ${d.citation} with the cited lines highlighted`});
+    const whole=el('button',{type:'button',textContent:'Show the whole page',onclick(){draw(false);whole.remove()}});
     v.replaceChildren(
       el('header',{},el('b',{textContent:c.citation}),el('a',{href:d.url,target:'_blank',rel:'noopener',textContent:'Official PDF'})),
       el('div',{className:'lines'},...d.lines.map(l=>el('div',{className:l.cited?'cited':''},el('span',{textContent:`p${l.page}:${l.line}`}),l.text))),
       el('details',{open:true},el('summary',{textContent:`As printed, page ${c.page_start}`}),img,el('div',{className:'actions',style:'margin:12px 16px'},whole)));
-    v.hidden=false;
+    v.hidden=false;await draw(true);
   }catch(err){if(turn===opened){v.hidden=false;v.replaceChildren(el('p',{className:'warn',textContent:err.message}))}}
 }
 
@@ -215,6 +225,7 @@ const ANSWER={correctness:['Correct','LLM judge against a reference answer.'],fa
     if(r.answers)kids.push(el('h3',{textContent:r.answers.generator==='claude'?'Answers: Claude':'Answers: no-LLM fallback'}),
       dots(Object.keys(ANSWER).filter(k=>r.answers.metrics[k]).map(k=>({name:ANSWER[k][0],note:ANSWER[k][1],m:r.answers.metrics[k]})),'ans'),
       r.answers.judged?null:el('p',{className:'muted small',textContent:'LLM-judged metrics were not run for these results.'}));
+    if(r.demo)kids.push(el('p',{className:'muted small',textContent:`Scores are for the server version. This demo's smaller models give the same answer to ${r.demo.same_answer} of the ${r.demo.n} questions, and get the key facts right on ${pct(r.demo.metrics.key_facts.mean)}.`}));
     kids.push(el('p',{className:'muted small',textContent:'Dots are means; lines are 95% bootstrap intervals.'}),
       el('details',{},el('summary',{textContent:'All retrieval numbers'}),el('div',{className:'scroll'},table(['Configuration',`Recall@${ret.k}`,'Hit@1','MRR','nDCG'],ret.rows.map(x=>[CONFIG[name(x)],pct(x.metrics.recall_at_k.mean),pct(x.metrics.hit_at_1.mean),x.metrics.mrr.mean.toFixed(2),x.metrics.ndcg.mean.toFixed(2)])))));
     if(r.answers?.cases)kids.push(el('details',{},el('summary',{textContent:`All ${r.answers.cases.length} questions and answers`}),

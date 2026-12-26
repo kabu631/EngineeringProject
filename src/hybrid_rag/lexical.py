@@ -57,6 +57,15 @@ class BM25Index:
         self._bm25 = bm25s.BM25(k1=1.5, b=0.75)
         self._bm25.index(corpus, show_progress=False)
 
+    @property
+    def scores(self) -> dict:
+        """The precomputed scores as a sparse matrix, one column per vocabulary entry."""
+        return self._bm25.scores
+
+    @property
+    def vocabulary(self) -> dict[str, int]:
+        return self._bm25.vocab_dict
+
     def search(
         self, query: str, k: int, allowed: np.ndarray | None = None
     ) -> list[tuple[int, float]]:

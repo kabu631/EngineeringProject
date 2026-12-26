@@ -21,7 +21,7 @@ from pydantic import BaseModel, StringConstraints
 from .config import Settings, get_settings
 from .corpus import pdf_path, read_manifest
 from .generation import GenerationTruncated
-from .pages import render_page
+from .pages import render_page, text_box
 from .pipeline import Pipeline
 from .ratelimit import RateLimiter
 from .retrieval import Mode
@@ -216,8 +216,7 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         if not 1 <= page <= max(line.page for line in doc.lines):
             raise HTTPException(404, f"{doc.citation} has no page {page}.")
         boxes = tuple(ln.bbox for ln in doc.lines[start:end] if ln.page == page)
-        x0, top, x1, bottom = zip(*(ln.bbox for ln in doc.lines if ln.page == page), strict=True)
-        text = (min(x0), min(top), max(x1), max(bottom))
+        text = text_box(doc, page)
         png = render_page(pdf_path(settings.corpus_dir, doc_id), page, boxes, text, focus)
         return Response(png, media_type="image/png", headers={"cache-control": "max-age=3600"})
 

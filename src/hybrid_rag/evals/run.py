@@ -224,13 +224,18 @@ def run_evals(settings: Settings, *, split: str = "test", answers: bool = True,
 
 def check_thresholds(result: dict, path: Path) -> list[str]:
     """Regressions against evals/thresholds.json, as readable messages."""
-    failures = []
-    wanted = json.loads(path.read_text())
     serving = next(
         r for r in result["retrieval"]["rows"]
         if (r["chunker"], r["mode"]) == ("structure", "hybrid_rerank")
     )  # fmt: skip
-    actual = {"retrieval": serving["metrics"], "answers": result.get("answers", {}).get("metrics")}
+    return below_floors({
+        "retrieval": serving["metrics"], "answers": result.get("answers", {}).get("metrics"),
+    }, path)  # fmt: skip
+
+
+def below_floors(actual: dict, path: Path) -> list[str]:
+    failures = []
+    wanted = json.loads(path.read_text())
     for group, limits in wanted.items():
         if actual.get(group) is None:
             continue

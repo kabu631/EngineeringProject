@@ -5,6 +5,9 @@ overtime, FMLA, OSHA recordkeeping). The answer cites the exact page and lines o
 or says "I don't know". Search combines BM25 with vectors and reranks the result, and every part of
 that is measured on hand-labelled questions.
 
+**[Try the live demo](https://kabu631.github.io/EngineeringProject/)**. It runs the same search in your
+browser, with no server or API key, so it quotes the regulation and does not write answers.
+
 ## Eval scoreboard
 
 <!-- scoreboard:start -->
@@ -91,6 +94,24 @@ its answer, misses first.
 The API is small: `POST /api/ask`, `POST /api/search` (both take `doc_ids` to limit the search),
 `POST /api/feedback`, `GET /api/evals`, and `GET /api/documents/{id}/pages/{n}.png`, which returns the
 printed page with the cited lines highlighted.
+
+## The demo
+
+[`demo/`](demo) ports the search and ranking to JavaScript. `hybrid-rag export-demo` precomputes
+everything that does not depend on the question and writes a static site; the browser runs 8-bit
+versions of the same two models in web workers. The site is rebuilt and deployed to GitHub Pages on
+every push to `main`, after the port has answered all 48 test questions and stayed above the score
+floors.
+
+```sh
+(cd demo && npm ci --ignore-scripts)
+hybrid-rag export-demo site
+node demo/check.mjs site answers.jsonl && hybrid-rag score-demo answers.jsonl site
+python -m http.server --directory site
+```
+
+With the full-size models the port gives the server's answer to all 48 questions, word for word. With
+the smaller models it gives the same answer to 40, and scores the same on every answer metric.
 
 ## Running it for other people
 

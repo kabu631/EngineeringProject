@@ -1,9 +1,10 @@
-"""Command line: fetch, index, ask, serve, eval, calibrate."""
+"""Command line: fetch, index, ask, serve, eval, calibrate, and the static demo."""
 
 import argparse
 import json
 import logging
 import sys
+from pathlib import Path
 
 from .config import ROOT, Settings, get_settings
 
@@ -80,6 +81,29 @@ def cmd_calibrate(settings: Settings, args) -> int:
     return 0
 
 
+def cmd_export_demo(settings: Settings, args) -> int:
+    from .demo import export
+    from .pipeline import Pipeline
+
+    settings = settings.model_copy(update={"generator": "extractive"})
+    export(settings, args.site, Pipeline.from_settings(settings))
+    return 0
+
+
+def cmd_score_demo(settings: Settings, args) -> int:
+    from .demo import score
+    from .evals.run import below_floors
+
+    result = score(settings, args.answers, args.site)
+    print(f"{result['same_answer']} of {result['n']} answers match the server's word for word")
+    for name, value in result["metrics"].items():
+        print(f"{name}: {value['mean']:.3f}")
+    failures = below_floors({"answers": result["metrics"]}, settings.evals_dir / "thresholds.json")
+    for failure in failures:
+        print(f"FAIL {failure}", file=sys.stderr)
+    return bool(failures)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hybrid-rag", description=__doc__)
     parser.add_argument("-v", "--verbose", action="store_true")
@@ -108,6 +132,15 @@ def main() -> None:
 
     p = sub.add_parser("calibrate", help="show dev-split rerank scores for choosing thresholds")
     p.set_defaults(run=cmd_calibrate)
+
+    p = sub.add_parser("export-demo", help="write the static in-browser demo")
+    p.add_argument("site", type=Path)
+    p.set_defaults(run=cmd_export_demo)
+
+    p = sub.add_parser("score-demo", help="score the answers written by demo/check.mjs")
+    p.add_argument("answers", type=Path)
+    p.add_argument("site", type=Path)
+    p.set_defaults(run=cmd_score_demo)
 
     args = parser.parse_args()
     serving = args.run is cmd_serve

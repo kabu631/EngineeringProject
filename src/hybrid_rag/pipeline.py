@@ -129,6 +129,6 @@ class Pipeline:
 
         warnings = [
             f"The figure {n} does not appear in the retrieved text."
-            for n in unsupported_numbers(text, hits)
+            for n in unsupported_numbers(text, hits, (c for s in segments for c in s.citations))
         ]
         return finish(segments, None, usage, warnings)

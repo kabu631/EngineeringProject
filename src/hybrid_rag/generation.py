@@ -2,6 +2,7 @@
 
 import logging
 import re
+from collections.abc import Iterable
 from typing import Protocol
 
 from .chunking import join_lines
@@ -194,7 +195,7 @@ class ExtractiveGenerator:
 NUMBER_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
-def unsupported_numbers(answer: str, hits: list[Hit]) -> list[str]:
+def unsupported_numbers(answer: str, hits: list[Hit], cited: Iterable[Citation] = ()) -> list[str]:
     """Figures in the answer that appear nowhere in the retrieved text. Amounts and deadlines are
     what a wrong answer does most damage with, and this check needs no model."""
 
@@ -202,4 +203,5 @@ def unsupported_numbers(answer: str, hits: list[Hit]) -> list[str]:
         return {n.replace(",", "").rstrip(".") for n in NUMBER_RE.findall(text)}
 
     source = " ".join(f"{h.chunk.citation} {h.chunk.index_text}" for h in hits)
+    source += " ".join(f" {c.citation} {c.quote}" for c in cited)
     return sorted(numbers(answer) - numbers(source))

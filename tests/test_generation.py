@@ -3,7 +3,12 @@ from types import SimpleNamespace as NS
 import pytest
 
 from conftest import HashEmbedder, OverlapReranker
-from hybrid_rag.generation import ClaudeGenerator, ExtractiveGenerator, unsupported_numbers
+from hybrid_rag.generation import (
+    ClaudeGenerator,
+    ExtractiveGenerator,
+    make_citation,
+    unsupported_numbers,
+)
 from hybrid_rag.pipeline import Pipeline
 from hybrid_rag.retrieval import Retriever
 
@@ -92,6 +97,13 @@ def test_unsupported_figures_are_flagged(ask):
 def test_number_check_ignores_thousands_separators(index):
     hits = Retriever(index, HashEmbedder(), OverlapReranker()).search("penalty per widget", 4)
     assert unsupported_numbers("It costs $1234.", hits) == []
+
+
+def test_a_quoted_paragraph_supports_its_own_numbers(index, doc):
+    # A paragraph named in the question can be longer than the chunks that were retrieved.
+    cited = make_citation(doc, *index.cited_span(doc.doc_id, "1.2(a)"))
+    assert unsupported_numbers(cited.quote, []) != []
+    assert unsupported_numbers(cited.quote, [], [cited]) == []
 
 
 def test_extractive_quotes_the_paragraph_or_abstains(index, doc):

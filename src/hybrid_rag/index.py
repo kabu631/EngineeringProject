@@ -43,16 +43,16 @@ class Index:
         self.bm25 = BM25Index(chunks)
         self._spans: dict[str, dict[str, tuple[str, int, int]]] = {}
         # Every citation, and every prefix of it, to the chunks that print it.
-        self._by_citation: dict[str, list[int]] = defaultdict(list)
+        self.by_citation: dict[str, list[int]] = defaultdict(list)
         for i, chunk in enumerate(chunks):
             printed = {c for ref in chunk.refs for c in citations(ref.partition("§ ")[2])}
             for key in {key for c in printed for key in tokenize(c)}:
-                self._by_citation[key].append(i)
+                self.by_citation[key].append(i)
 
     def named_in(self, query: str) -> list[int]:
         """Chunks holding a section or paragraph that the query cites by number."""
         return list(dict.fromkeys(
-            i for c in citations(query) for i in self._by_citation.get(c, [])
+            i for c in citations(query) for i in self.by_citation.get(c, [])
         ))  # fmt: skip
 
     def vector_search(
@@ -70,9 +70,12 @@ class Index:
 
     def cited_span(self, doc_id: str, citation: str) -> tuple[str, int, int] | None:
         """Printed citation and lines of a paragraph, given a number such as "164.312(a)(2)"."""
+        return self.cited_spans(doc_id).get(citation.lower())
+
+    def cited_spans(self, doc_id: str) -> dict[str, tuple[str, int, int]]:
         if doc_id not in self._spans:
             self._spans[doc_id] = paragraph_spans(self.documents[doc_id])
-        return self._spans[doc_id].get(citation.lower())
+        return self._spans[doc_id]
 
 
 def _normalise(vectors: np.ndarray) -> np.ndarray:

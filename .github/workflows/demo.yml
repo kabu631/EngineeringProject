@@ -1,0 +1,59 @@
+name: demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: pip install -e .
+      - run: npm ci --ignore-scripts
+        working-directory: demo
+      - uses: actions/cache@v6
+        with:
+          path: data
+          key: demo-${{ hashFiles('corpus/**', 'src/hybrid_rag/*.py') }}
+      - run: hybrid-rag index
+      - run: hybrid-rag export-demo site
+      # The browser version must stay above the same score floors as the server.
+      - run: node demo/check.mjs site answers.jsonl
+      - run: hybrid-rag score-demo answers.jsonl site
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+
+  deploy:
+    # Needs Settings > Pages > Source set to "GitHub Actions".
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
