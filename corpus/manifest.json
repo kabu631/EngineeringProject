@@ -1,0 +1,85 @@
+{
+  "documents": [
+    {
+      "doc_id": "16-cfr-310",
+      "part": "310",
+      "citation": "16 CFR Part 310",
+      "title": "Telemarketing Sales Rule",
+      "edition": "January 1, 2026",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/pdf/CFR-2026-title16-vol1-part310.pdf",
+      "sha256": "b022f0ed83a7a6bd926f806e374c25e4ed0351275143c0cdf3cc06ae7e8c9230"
+    },
+    {
+      "doc_id": "16-cfr-312",
+      "part": "312",
+      "citation": "16 CFR Part 312",
+      "title": "Children's Online Privacy Protection Rule (COPPA)",
+      "edition": "January 1, 2026",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/pdf/CFR-2026-title16-vol1-part312.pdf",
+      "sha256": "2732697dd6b194280740412379e5cf46480cc3b1b75e9b1d932fd351bdcf5153"
+    },
+    {
+      "doc_id": "16-cfr-314",
+      "part": "314",
+      "citation": "16 CFR Part 314",
+      "title": "Standards for Safeguarding Customer Information (GLBA Safeguards Rule)",
+      "edition": "January 1, 2026",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/pdf/CFR-2026-title16-vol1-part314.pdf",
+      "sha256": "e848447ac4a4442ceaf766ddc726c3a8e2cf6bb0740f2398a72e61b63e889619"
+    },
+    {
+      "doc_id": "16-cfr-318",
+      "part": "318",
+      "citation": "16 CFR Part 318",
+      "title": "Health Breach Notification Rule",
+      "edition": "January 1, 2026",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/pdf/CFR-2026-title16-vol1-part318.pdf",
+      "sha256": "3641a1a1a9c90f99bec801f758aa37341829f3caa5dfb7c98f0a5a8890123de4"
+    },
+    {
+      "doc_id": "29-cfr-541",
+      "part": "541",
+      "citation": "29 CFR Part 541",
+      "title": "White-Collar Overtime Exemptions (FLSA)",
+      "edition": "July 1, 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol3/pdf/CFR-2025-title29-vol3-part541.pdf",
+      "sha256": "72c68e9a30fadf16c05fbe7eda1bf6515dbe4ce068a82b9433d2d4e76f653dcd"
+    },
+    {
+      "doc_id": "29-cfr-825",
+      "part": "825",
+      "citation": "29 CFR Part 825",
+      "title": "Family and Medical Leave Act (FMLA)",
+      "edition": "July 1, 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol3/pdf/CFR-2025-title29-vol3-part825.pdf",
+      "sha256": "2a999ac77e89db08bd4bd3dbbff8755311d11c991bf749a1fb813056ba10e527"
+    },
+    {
+      "doc_id": "29-cfr-1904",
+      "part": "1904",
+      "citation": "29 CFR Part 1904",
+      "title": "OSHA Injury and Illness Recordkeeping",
+      "edition": "July 1, 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/pdf/CFR-2025-title29-vol5-part1904.pdf",
+      "sha256": "b916feb7ac8a30469554fa7ad3ec3b9f6326685f3acd4eedfde90d84f56bfcdc"
+    },
+    {
+      "doc_id": "45-cfr-160",
+      "part": "160",
+      "citation": "45 CFR Part 160",
+      "title": "HIPAA General Administrative Requirements and Enforcement",
+      "edition": "October 1, 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-part160.pdf",
+      "sha256": "1fbff6e53c24f8ca0c47f715fc28ea973d283f29e10b0f2eaab11070d84910da"
+    },
+    {
+      "doc_id": "45-cfr-164",
+      "part": "164",
+      "citation": "45 CFR Part 164",
+      "title": "HIPAA Security, Breach Notification and Privacy Rules",
+      "edition": "October 1, 2025",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-part164.pdf",
+      "sha256": "07a0d9f17aa5d350c35c09fa956e91d2b3e966343d6a86bbd89983228f5c840f"
+    }
+  ]
+}

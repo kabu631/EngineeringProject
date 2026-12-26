@@ -1,1 +1,137 @@
-# EngineeringProject
+# Hybrid RAG assistant for federal regulations
+
+Ask a question about nine US federal regulations (HIPAA, the FTC privacy and telemarketing rules,
+overtime, FMLA, OSHA recordkeeping). The answer cites the exact page and lines of the official PDF,
+or says "I don't know". Search combines BM25 with vectors and reranks the result, and every part of
+that is measured on hand-labelled questions.
+
+## Eval scoreboard
+
+<!-- scoreboard:start -->
+_75 hand-labelled questions, scored on the 48 in the held-out `test` split · 9 regulations, 272 PDF pages, 1084 chunks · run 2026-12-26_
+
+**Retrieval** (38 answerable questions)
+
+| Configuration | Recall@6 (95% CI) | Hit@1 | MRR | nDCG@20 | p50 latency |
+|---|---:|---:|---:|---:|---:|
+| BM25 only | 76% (63–89) | 47% | 0.59 | 0.64 | <1 ms |
+| Vector only | 76% (63–89) | 50% | 0.60 | 0.66 | 11 ms |
+| Hybrid (RRF) | 82% (68–92) | 50% | 0.64 | 0.72 | 11 ms |
+| **Hybrid + rerank (serving)** | 87% (76–97) | 63% | 0.74 | 0.79 | 851 ms |
+| Hybrid + rerank, fixed-size chunks | 76% (63–89) | 50% | 0.63 | 0.69 | 941 ms |
+
+Recall@6 by question type:
+
+| Question type | n | BM25 | Vector | Hybrid + rerank |
+|---|---:|---:|---:|---:|
+| Exact citation or term | 5 | 100% | 80% | 100% |
+| Amounts and deadlines | 8 | 100% | 88% | 88% |
+| Plain-language paraphrase | 8 | 62% | 75% | 75% |
+| Table lookup | 5 | 80% | 60% | 80% |
+| Look-alike rules | 8 | 62% | 62% | 88% |
+| Two pieces of evidence | 4 | 50% | 100% | 100% |
+
+**Answers** (extractive fallback, no LLM: quotes the best passages verbatim)
+
+| Metric | Score | 95% CI | n | How it is measured |
+|---|---:|---:|---:|---|
+| Key facts present | 58% | 42–74 | 38 | every required amount, date or term is in the answer |
+| Cites the right lines | 63% | 47–79 | 38 | a citation overlaps the gold lines |
+| Answered when it should | 87% | 76–97 | 38 | answerable questions not refused |
+| Says “I don't know” when it should | 30% | 0–60 | 10 | unanswerable questions |
+
+_LLM-judged metrics (correctness, faithfulness, relevancy) were not run: no judge model was configured for this run._
+<!-- scoreboard:end -->
+
+![The assistant with the eval scoreboard on the right](docs/screenshot.png)
+
+## Run it
+
+Needs Python 3.11 or newer. The first `index` downloads about 150 MB of model weights and takes a
+minute or two on a laptop CPU.
+
+```sh
+pip install -e ".[eval,dev]"
+hybrid-rag index
+hybrid-rag serve            # http://127.0.0.1:8000, API docs at /docs
+```
+
+That works without an API key, using a fallback that quotes the closest passages and writes nothing
+itself. For real answers, let it use Claude:
+
+```sh
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+export RAG_ANSWER_MODEL=...   # a current Claude model ID
+hybrid-rag ask "How long do we have to report an amputation to OSHA?"
+```
+
+Or with Docker, which bakes the weights and the index into the image:
+
+```sh
+docker build -t hybrid-rag .
+docker run -p 8000:8000 -e ANTHROPIC_API_KEY -e RAG_ANSWER_MODEL hybrid-rag
+```
+
+## How it works
+
+| Step | What happens | Code |
+|---|---|---|
+| Parse | Two-column PDFs become lines in reading order, each with its page, line number and position. Tables keep their rows, merged cells and column titles, including across pages. | [`parsing.py`](src/hybrid_rag/parsing.py) |
+| Chunk | Chunks follow sections and paragraphs, never cut across a section, and carry a computed citation such as `45 CFR § 164.312(a)`. | [`chunking.py`](src/hybrid_rag/chunking.py) |
+| Retrieve | BM25, with a tokenizer that keeps `164.312(a)(2)` and `$22,626` whole, plus `bge-small-en-v1.5` vectors. Their top 20s are merged with reciprocal rank fusion. | [`lexical.py`](src/hybrid_rag/lexical.py), [`retrieval.py`](src/hybrid_rag/retrieval.py) |
+| Rerank | A MiniLM cross-encoder scores the top 20 in 400-character windows; a chunk scores as its best window. A paragraph the question cites by number always goes first. | [`retrieval.py`](src/hybrid_rag/retrieval.py) |
+| Answer | Claude gets the top 6 chunks as documents with one block per printed line, so the API's citations point at exact lines. | [`generation.py`](src/hybrid_rag/generation.py) |
+| Check | The answer is withheld if nothing relevant was found, if the model finds the evidence insufficient, or if it cites nothing. Figures that are not in the sources are flagged. | [`pipeline.py`](src/hybrid_rag/pipeline.py) |
+
+The API is small: `POST /api/ask`, `POST /api/search`, `GET /api/evals`, and
+`GET /api/documents/{id}/pages/{n}.png`, which returns the printed page with the cited lines
+highlighted.
+
+## How it is evaluated
+
+[`evals/dataset.jsonl`](evals/dataset.jsonl) holds 75 questions: exact citations, amounts and
+deadlines, plain-language rewordings, table lookups, rules that are easy to confuse, questions that
+need two passages, and questions the documents cannot answer.
+
+- **Gold evidence is a verbatim quote, not a chunk ID.** The same labels can score any chunker, which
+  is how the fixed-size baseline is compared.
+- **Tuning and reporting are separate.** Thresholds and the reranking window were chosen on the 27
+  `dev` questions. The scoreboard uses only the 48 `test` questions.
+- **Two kinds of answer metric.** Key facts, citations and refusals are checked by code. Correctness,
+  faithfulness and relevancy use [DeepEval](https://github.com/confident-ai/deepeval) with Claude as
+  the judge.
+- **Failed API calls are reported as errors**, not scored as wrong answers.
+
+```sh
+hybrid-rag eval --no-judge              # free: retrieval, key facts, citations, refusals
+export RAG_JUDGE_MODEL=...              # a Claude model ID, ideally not the answering one
+hybrid-rag eval --publish               # everything; rewrites the scoreboard above
+```
+
+CI reruns the free part on every pull request and fails if a metric drops below
+[`evals/thresholds.json`](evals/thresholds.json).
+
+## Limits
+
+- **Not legal advice, and not always the law in force.** Answers follow the printed edition: 2026 for
+  16 CFR, 2025 for 29 and 45 CFR. The 29 CFR part 541 text prints 2024 salary thresholds that a
+  federal court vacated in November 2024.
+- **Small test set.** With 48 questions the intervals are wide. Differences of a few points between
+  rows are not significant.
+- **The questions were written by an AI from the source text** and need review by someone who knows
+  these rules before you rely on the scores.
+- **The reranker score cannot detect near-miss questions.** On `dev`, some answerable questions score
+  lower than unanswerable ones, so declining those depends on the LLM.
+- **Images are not read.** The flowchart in 29 CFR part 1904 is skipped.
+
+## Development
+
+```sh
+ruff check . && pytest -q
+hybrid-rag calibrate        # reranker scores behind the thresholds, dev split only
+```
+
+To add a document, put its URL and SHA-256 in [`corpus/manifest.json`](corpus/manifest.json) and run
+`hybrid-rag fetch && hybrid-rag index`. The parser is written for the CFR's page layout; other
+layouts need their own. The PDFs are public-domain US government works from
+[govinfo.gov](https://www.govinfo.gov).

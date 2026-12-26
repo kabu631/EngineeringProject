@@ -1,0 +1,4 @@
+{
+  "retrieval": {"recall_at_k": 0.81, "mrr": 0.66, "ndcg": 0.72},
+  "answers": {"key_facts": 0.5, "cites_evidence": 0.55, "answered": 0.8}
+}

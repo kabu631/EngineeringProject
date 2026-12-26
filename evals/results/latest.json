@@ -1,0 +1,493 @@
+{
+  "generated_at": "2026-12-26T14:44:17+00:00",
+  "split": "test",
+  "corpus": {
+    "documents": 9,
+    "pages": 272,
+    "chunks": 1084
+  },
+  "dataset": {
+    "total": 75,
+    "splits": {
+      "dev": 27,
+      "test": 48
+    },
+    "categories": {
+      "Exact citation or term": 5,
+      "Amounts and deadlines": 8,
+      "Plain-language paraphrase": 8,
+      "Table lookup": 5,
+      "Look-alike rules": 8,
+      "Two pieces of evidence": 4,
+      "Unanswerable": 10
+    }
+  },
+  "models": {
+    "embedding": "BAAI/bge-small-en-v1.5",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+  },
+  "retrieval": {
+    "k": 6,
+    "n": 38,
+    "rows": [
+      {
+        "chunker": "structure",
+        "mode": "bm25",
+        "metrics": {
+          "recall_at_k": {
+            "mean": 0.7631578947368421,
+            "low": 0.631578947368421,
+            "high": 0.8947368421052632,
+            "n": 38
+          },
+          "hit_at_1": {
+            "mean": 0.47368421052631576,
+            "low": 0.3157894736842105,
+            "high": 0.631578947368421,
+            "n": 38
+          },
+          "mrr": {
+            "mean": 0.5891576367389061,
+            "low": 0.4535087719298246,
+            "high": 0.7174342105263157,
+            "n": 38
+          },
+          "ndcg": {
+            "mean": 0.6446152562037233,
+            "low": 0.5199521584992681,
+            "high": 0.7596627549013938,
+            "n": 38
+          }
+        },
+        "latency_ms_p50": 0.11967699992965208
+      },
+      {
+        "chunker": "structure",
+        "mode": "vector",
+        "metrics": {
+          "recall_at_k": {
+            "mean": 0.7631578947368421,
+            "low": 0.631578947368421,
+            "high": 0.8947368421052632,
+            "n": 38
+          },
+          "hit_at_1": {
+            "mean": 0.5,
+            "low": 0.34210526315789475,
+            "high": 0.6578947368421053,
+            "n": 38
+          },
+          "mrr": {
+            "mean": 0.6043389724310777,
+            "low": 0.47369987468671676,
+            "high": 0.7355889724310777,
+            "n": 38
+          },
+          "ndcg": {
+            "mean": 0.6627502100472089,
+            "low": 0.544202283294446,
+            "high": 0.7821719589686937,
+            "n": 38
+          }
+        },
+        "latency_ms_p50": 10.721103999912884
+      },
+      {
+        "chunker": "structure",
+        "mode": "hybrid",
+        "metrics": {
+          "recall_at_k": {
+            "mean": 0.8157894736842105,
+            "low": 0.6842105263157895,
+            "high": 0.9210526315789473,
+            "n": 38
+          },
+          "hit_at_1": {
+            "mean": 0.5,
+            "low": 0.34210526315789475,
+            "high": 0.6578947368421053,
+            "n": 38
+          },
+          "mrr": {
+            "mean": 0.6435953666216824,
+            "low": 0.5231275303643725,
+            "high": 0.7629892037786775,
+            "n": 38
+          },
+          "ndcg": {
+            "mean": 0.7163250719603335,
+            "low": 0.6141426315842063,
+            "high": 0.816391814047462,
+            "n": 38
+          }
+        },
+        "latency_ms_p50": 11.04975199996261
+      },
+      {
+        "chunker": "structure",
+        "mode": "hybrid_rerank",
+        "metrics": {
+          "recall_at_k": {
+            "mean": 0.868421052631579,
+            "low": 0.7631578947368421,
+            "high": 0.9736842105263158,
+            "n": 38
+          },
+          "hit_at_1": {
+            "mean": 0.631578947368421,
+            "low": 0.47368421052631576,
+            "high": 0.7894736842105263,
+            "n": 38
+          },
+          "mrr": {
+            "mean": 0.7407824373768646,
+            "low": 0.6289403321137067,
+            "high": 0.8499859273853081,
+            "n": 38
+          },
+          "ndcg": {
+            "mean": 0.791256455163014,
+            "low": 0.6965699945970883,
+            "high": 0.8826885024235388,
+            "n": 38
+          }
+        },
+        "latency_ms_p50": 851.1318969999593
+      },
+      {
+        "chunker": "fixed",
+        "mode": "hybrid_rerank",
+        "metrics": {
+          "recall_at_k": {
+            "mean": 0.7631578947368421,
+            "low": 0.631578947368421,
+            "high": 0.8947368421052632,
+            "n": 38
+          },
+          "hit_at_1": {
+            "mean": 0.5,
+            "low": 0.34210526315789475,
+            "high": 0.6578947368421053,
+            "n": 38
+          },
+          "mrr": {
+            "mean": 0.6320304437564499,
+            "low": 0.5009029927760578,
+            "high": 0.7642543859649124,
+            "n": 38
+          },
+          "ndcg": {
+            "mean": 0.6924385655720184,
+            "low": 0.5764515437669635,
+            "high": 0.8032557635338377,
+            "n": 38
+          }
+        },
+        "latency_ms_p50": 940.6116870000005
+      }
+    ],
+    "recall_by_category": {
+      "structure/bm25": {
+        "exact_id": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 5
+        },
+        "numeric": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 8
+        },
+        "paraphrase": {
+          "mean": 0.625,
+          "low": 0.25,
+          "high": 1.0,
+          "n": 8
+        },
+        "table": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "confusable": {
+          "mean": 0.625,
+          "low": 0.25,
+          "high": 0.875,
+          "n": 8
+        },
+        "multi_hop": {
+          "mean": 0.5,
+          "low": 0.0,
+          "high": 1.0,
+          "n": 4
+        }
+      },
+      "structure/vector": {
+        "exact_id": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "numeric": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        },
+        "paraphrase": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        },
+        "table": {
+          "mean": 0.6,
+          "low": 0.2,
+          "high": 1.0,
+          "n": 5
+        },
+        "confusable": {
+          "mean": 0.625,
+          "low": 0.25,
+          "high": 0.875,
+          "n": 8
+        },
+        "multi_hop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 4
+        }
+      },
+      "structure/hybrid": {
+        "exact_id": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "numeric": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 8
+        },
+        "paraphrase": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        },
+        "table": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "confusable": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        },
+        "multi_hop": {
+          "mean": 0.75,
+          "low": 0.25,
+          "high": 1.0,
+          "n": 4
+        }
+      },
+      "structure/hybrid_rerank": {
+        "exact_id": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 5
+        },
+        "numeric": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        },
+        "paraphrase": {
+          "mean": 0.75,
+          "low": 0.375,
+          "high": 1.0,
+          "n": 8
+        },
+        "table": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "confusable": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        },
+        "multi_hop": {
+          "mean": 1.0,
+          "low": 1.0,
+          "high": 1.0,
+          "n": 4
+        }
+      },
+      "fixed/hybrid_rerank": {
+        "exact_id": {
+          "mean": 0.8,
+          "low": 0.4,
+          "high": 1.0,
+          "n": 5
+        },
+        "numeric": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        },
+        "paraphrase": {
+          "mean": 0.625,
+          "low": 0.25,
+          "high": 0.875,
+          "n": 8
+        },
+        "table": {
+          "mean": 0.6,
+          "low": 0.2,
+          "high": 1.0,
+          "n": 5
+        },
+        "confusable": {
+          "mean": 0.875,
+          "low": 0.625,
+          "high": 1.0,
+          "n": 8
+        },
+        "multi_hop": {
+          "mean": 0.75,
+          "low": 0.25,
+          "high": 1.0,
+          "n": 4
+        }
+      }
+    },
+    "misses": {
+      "structure/bm25": [
+        "para-dead-patients",
+        "para-cash-patient",
+        "para-voice-search-child",
+        "tab-florist",
+        "conf-amend-vs-access",
+        "conf-ftc-safeguards-notice",
+        "conf-media-hipaa-threshold",
+        "multi-small-institution",
+        "multi-retention-compare"
+      ],
+      "structure/vector": [
+        "id-mfa-clause",
+        "num-abandonment",
+        "para-inlaws",
+        "para-company-picnic-ball",
+        "tab-florist",
+        "tab-contingency-required",
+        "conf-amend-vs-access",
+        "conf-ftc-safeguards-notice",
+        "conf-phr-media"
+      ],
+      "structure/hybrid": [
+        "id-mfa-clause",
+        "para-inlaws",
+        "para-voice-search-child",
+        "tab-florist",
+        "conf-amend-vs-access",
+        "conf-ftc-safeguards-notice",
+        "multi-retention-compare"
+      ],
+      "structure/hybrid_rerank": [
+        "num-days-away-cap",
+        "para-inlaws",
+        "para-voice-search-child",
+        "tab-florist",
+        "conf-ftc-safeguards-notice"
+      ],
+      "fixed/hybrid_rerank": [
+        "id-mfa-clause",
+        "num-days-away-cap",
+        "para-dead-patients",
+        "para-inlaws",
+        "para-voice-search-child",
+        "tab-florist",
+        "tab-naics-8122",
+        "conf-ftc-safeguards-notice",
+        "multi-small-institution"
+      ]
+    }
+  },
+  "answers": {
+    "generator": "extractive",
+    "judged": false,
+    "n": 48,
+    "errors": 0,
+    "metrics": {
+      "key_facts": {
+        "mean": 0.5789473684210527,
+        "low": 0.42105263157894735,
+        "high": 0.7368421052631579,
+        "n": 38
+      },
+      "cites_evidence": {
+        "mean": 0.631578947368421,
+        "low": 0.47368421052631576,
+        "high": 0.7894736842105263,
+        "n": 38
+      },
+      "answered": {
+        "mean": 0.868421052631579,
+        "low": 0.7631578947368421,
+        "high": 0.9736842105263158,
+        "n": 38
+      },
+      "correct_abstention": {
+        "mean": 0.3,
+        "low": 0.0,
+        "high": 0.6,
+        "n": 10
+      }
+    },
+    "failures": [
+      "num-abandonment",
+      "num-pentest",
+      "para-cash-patient",
+      "para-inlaws",
+      "para-voice-search-child",
+      "para-one-and-half-days",
+      "para-company-picnic-ball",
+      "tab-florist",
+      "tab-contingency-required",
+      "conf-amend-vs-access",
+      "conf-ftc-safeguards-notice",
+      "conf-phr-media",
+      "conf-willful-corrected",
+      "multi-small-institution",
+      "multi-breach-threshold-timing",
+      "multi-retention-compare",
+      "no-osha-fine",
+      "no-phr-fine-amount",
+      "no-paid-leave-state",
+      "no-164-316-encryption-algorithm",
+      "no-nonexistent-section",
+      "no-coppa-application-fee",
+      "no-hipaa-breach-ceo"
+    ],
+    "latency_ms_p50": 4512.8,
+    "usage": {},
+    "judge_usage": {}
+  }
+}
