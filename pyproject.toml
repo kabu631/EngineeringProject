@@ -1,0 +1,42 @@
+[project]
+name = "hybrid-rag"
+version = "0.1.0"
+description = "Hybrid BM25 + vector RAG over US federal regulations, with line-level citations and an eval scoreboard"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "bm25s>=0.3.17,<0.4",
+    "fastapi>=0.168,<1",
+    "fastembed>=0.10,<0.11",
+    "numpy>=2,<3",
+    "pdfplumber>=0.11.11,<0.12",
+    "py-rust-stemmers>=0.1,<1",
+    "pydantic-settings>=2.16,<3",
+    "uvicorn>=0.58,<1",
+]
+
+[project.optional-dependencies]
+eval = ["deepeval>=4.3.7,<5"]
+dev = ["pytest>=9,<10", "httpx>=0.28", "reportlab>=4", "ruff>=0.17"]
+
+[project.scripts]
+hybrid-rag = "hybrid_rag.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hybrid_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: needs the ONNX model weights and the built index"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

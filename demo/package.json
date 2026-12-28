@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Runtime files for the in-browser demo; see src/hybrid_rag/demo.py",
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "onnxruntime-web": "1.31.1",
+    "snowball-stemmers": "0.6.0"
+  }
+}

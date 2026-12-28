@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulation assistant</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#121212);--panel:light-dark(#f3f4f6,#1b1b1b);--ink:light-dark(#191919,#efefef);
+  --muted:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#dcdde0,#333);--accent:light-dark(#1757ac,#6aabf1);
+  --on-accent:light-dark(#fff,#0b1a2e);--mark:light-dark(#257de0,#338ced);--quiet:light-dark(#9aa0a8,#777);
+  --cited:light-dark(#fff2b3,#4a3f0c);--warn:light-dark(#7a4a00,#fbb315)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);min-height:100vh}
+main{padding:32px clamp(16px,4vw,56px);max-width:900px;width:100%;margin-inline:auto}
+aside{background:var(--panel);padding:32px 28px;border-left:1px solid var(--line)}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:28px 0 8px}
+p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:14px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+input,select{font:inherit;height:48px;padding:0 14px;border:1px solid var(--quiet);border-radius:8px;background:var(--bg);color:var(--ink)}
+input{flex:1}select{height:40px;padding:0 10px;font-size:14px;max-width:100%}
+form label{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+button{font:inherit;cursor:pointer}
+.go{height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600}
+.go:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.examples{display:flex;flex-wrap:wrap;gap:8px}
+.examples button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:8px 12px;font-size:14px;text-align:left}
+.examples button:hover{border-color:var(--accent)}
+#result{margin-top:32px}
+.answer{font-size:18px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer.idk{border-left:3px solid var(--quiet);padding-left:16px;margin-bottom:20px}
+.ref{font-size:13px;line-height:1;min-width:24px;height:24px;padding:0 6px;margin-left:3px;border:1px solid var(--accent);border-radius:6px;background:none;color:var(--accent);font-weight:600;vertical-align:2px}
+.ref:hover,.ref[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.warn{color:var(--warn);font-size:15px}
+.dated{border:1px solid var(--warn);border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:15px}.dated b{color:var(--warn);display:block}.dated a,#demo-note a{color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0;font-size:14px}
+.actions button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:8px 12px}
+.actions button:hover{border-color:var(--accent)}.actions input{height:40px;font-size:14px;flex:1 1 200px}
+.case{border-top:1px solid var(--line);font-size:14px}.case summary{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:10px 0!important;list-style:none}
+.case summary::-webkit-details-marker{display:none}.case .fail,.case .error{font-weight:650;color:var(--warn)}.case p{margin:0 0 10px 60px;overflow-wrap:anywhere}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+ol.sources{list-style:none;margin:0;padding:0}
+.sources button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 4px}
+.sources button:hover{background:var(--panel)}
+#viewer{margin-top:20px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#viewer header{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:12px 16px;background:var(--panel)}
+#viewer a{color:var(--accent)}
+.lines{overflow-x:auto;padding:12px 0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lines div{display:grid;grid-template-columns:92px minmax(0,1fr);padding:0 16px;white-space:pre-wrap}
+.lines .cited{background:var(--cited)}.lines span{color:var(--muted);user-select:none}
+#viewer details{border-top:1px solid var(--line)}#viewer img{display:block;width:100%;background:#fff}
+summary{cursor:pointer;padding:12px 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-weight:600;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.hero{display:flex;align-items:baseline;gap:12px;margin:18px 0 0}
+.hero b{flex:none;font-size:56px;line-height:1;font-weight:650}
+.plot{position:relative;margin-top:10px}
+.row{display:grid;grid-template-columns:148px minmax(0,1fr) 44px;align-items:center;gap:10px;min-height:34px;font-size:14px;border-radius:6px}
+.row.serving{font-weight:650}
+.row:hover .dot,.row:focus-visible .dot{transform:scale(1.25)}
+.track{position:relative;height:34px;margin-inline:8px;background:linear-gradient(var(--line),var(--line)) 0 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 100% 0/1px 100% no-repeat}
+.ci{position:absolute;top:16px;height:2px;background:var(--quiet)}
+.dot{position:absolute;top:11px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--quiet);box-shadow:0 0 0 2px var(--panel)}
+.serving .ci,.serving .dot,.ans .ci,.ans .dot{background:var(--mark)}
+.row output{text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:148px minmax(0,1fr) 44px;gap:10px;font-size:13px;color:var(--muted)}
+.axis div{display:flex;justify-content:space-between;grid-column:2}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:260px;z-index:2}
+#tip b{display:block;font-size:15px}
+aside details summary,#result summary{padding:12px 0}.plot+p{margin-top:16px}.notice{border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.dot{transition:transform .12s}}
+</style>
+</head>
+<body>
+<div class="layout">
+<main>
+  <h1>Ask the Code of Federal Regulations</h1>
+  <p class="muted" id="corpus">Every answer cites the exact lines it came from, or says it doesn't know.</p>
+  <p class="small" id="demo-note" hidden>This demo runs entirely in your browser and your questions stay on your device. Trying it downloads about 80 MB of search models. <a href="https://github.com/kabu631/EngineeringProject">Source code and how it works</a></p>
+  <form id="ask"><input id="question" name="question" autocomplete="off" required minlength="3" maxlength="1000" aria-label="Question" placeholder="Ask about a deadline, amount or requirement"><button class="go" id="go">Ask</button><label>Search in <select id="scope"><option value="">All regulations</option></select></label></form>
+  <div class="examples" id="examples"></div>
+  <section id="result" aria-live="polite" hidden></section>
+  <section id="viewer" hidden></section>
+  <footer class="muted small">Answers come from the printed editions listed in the search menu, which can lag behind amendments and court rulings. Check the current rule before you act. This is not legal advice.</footer>
+</main>
+<aside aria-labelledby="board-title">
+  <h2 id="board-title">Eval scoreboard</h2>
+  <div id="board"><p class="muted">Loading results</p></div>
+</aside>
+</div>
+<div id="tip" hidden></div>
+<script type="application/json" id="examples-data">[
+  "What does 45 CFR 164.312(a)(2)(iii) require?",
+  "What is the minimum weekly salary for an exempt executive employee?",
+  "What rate lets a programmer be exempt from overtime when paid by the hour?",
+  "What is the maximum fine OSHA can impose?"
+]</script>
+<!-- demo -->
+<script>
+{
+const $=id=>document.getElementById(id);
+// Everything from the API goes in as text nodes, never as markup.
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
+// Set only in the static demo, where search runs in this page and there is no server.
+const demo=globalThis.ragBackend;
+const api=demo?.api??(async(path,body)=>{
+  const r=await fetch(path,body&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(typeof data.detail==='string'?data.detail:`The request failed (${r.status}).`);
+  return data});
+const pageImage=demo?.pageImage??(async(doc,page,start,end,focus)=>`/api/documents/${encodeURIComponent(doc)}/pages/${page}.png?start=${start}&end=${end}&focus=${focus}`);
+
+const EXAMPLES=JSON.parse($('examples-data').textContent);
+$('examples').append(...EXAMPLES.map(q=>el('button',{type:'button',textContent:q,onclick(){$('question').value=q;$('ask').requestSubmit()}})));
+
+const where=c=>c.page_start===c.page_end
+  ?`page ${c.page_start}, ${c.line_start===c.line_end?`line ${c.line_start}`:`lines ${c.line_start}–${c.line_end}`}`
+  :`page ${c.page_start}, line ${c.line_start} to page ${c.page_end}, line ${c.line_end}`;
+
+$('demo-note').hidden=!demo;
+let asked=0;
+$('ask').onsubmit=async e=>{
+  e.preventDefault();
+  const question=$('question').value.trim(),turn=++asked,out=$('result');
+  const scope=$('scope').value;
+  history.replaceState(null,'',`?${new URLSearchParams({q:question,...(scope&&{in:scope})})}`);
+  $('go').disabled=true;out.hidden=false;$('viewer').hidden=true;
+  const status=el('p',{className:'muted',textContent:'Searching the regulations'});
+  out.replaceChildren(status);demo?.onProgress(t=>status.textContent=t);
+  try{const a=await api('/api/ask',{question,doc_ids:scope?[scope]:[]});if(turn===asked)showAnswer(a)}
+  catch(err){if(turn===asked)out.replaceChildren(el('p',{className:'warn',textContent:err.message}))}
+  finally{if(turn===asked)$('go').disabled=false}
+};
+
+function showAnswer(a){
+  const key=c=>`${c.doc_id}:${c.start}-${c.end}`,number=new Map(a.citations.map((c,i)=>[key(c),i+1]));
+  const text=el('div',{className:'answer'+(a.abstained?' idk':'')});
+  for(const s of a.segments){
+    const body=s.text.trimEnd();
+    text.append(body);
+    for(const c of s.citations){const b=el('button',{className:'ref',type:'button',textContent:number.get(key(c)),title:`${c.citation}, ${where(c)}`,onclick:()=>openSource(c)});b.dataset.key=key(c);text.append(b)}
+    text.append(s.text.slice(body.length));
+  }
+  const kids=[...(a.notices??[]).map(n=>el('div',{className:'dated'},el('b',{textContent:'Check before relying on this'}),n.text+' ',el('a',{href:n.source,target:'_blank',rel:'noopener',textContent:'Source'}),` (noted ${n.noted})`)),text,
+    a.generator==='extractive'?el('p',{className:'muted small notice',textContent:(demo?'This demo has no language model':'No language model is configured')+(a.abstained?', so it answers only when a passage matches closely.':', so it quotes the closest passages word for word.')}):null,...a.warnings.map(w=>el('p',{className:'warn',textContent:`Check this: ${w}`}))];
+  if(a.citations.length)kids.push(el('h3',{textContent:'Sources'}),el('ol',{className:'sources'},...a.citations.map((c,i)=>el('li',{},el('button',{type:'button',onclick:()=>openSource(c)},el('b',{textContent:`${i+1}. ${c.citation}`}),el('span',{className:'muted small',textContent:`  ${where(c)}`}))))));
+  kids.push(el('details',{},el('summary',{className:'small muted',textContent:`How it was found: ${a.retrieved.length} passages${a.saved?'':`, ${(a.timings_ms.total/1000).toFixed(1)} s`}`}),
+    el('div',{className:'scroll'},table(['Passage','BM25 rank','Vector rank','Rerank score'],a.retrieved.map(h=>[h.citation,h.bm25_rank??'not found',h.vector_rank??'not found',h.score.toFixed(2)])))));
+  kids.push(actions(a));
+  $('result').replaceChildren(...kids.filter(Boolean));
+  if(a.citations.length)openSource(a.citations[0]);
+}
+function actions(a){
+  const row=el('div',{className:'actions'}),cites=[...new Set(a.citations.map(c=>c.citation))];
+  const copy=el('button',{type:'button',textContent:'Copy with citations',async onclick(){
+    const text=[a.question,'',a.answer,'',...a.citations.map((c,i)=>`[${i+1}] ${c.citation}, ${where(c)}. ${c.url}`),...(a.notices??[]).map(n=>`Note: ${n.text} ${n.source}`)].join('\n');
+    try{await navigator.clipboard.writeText(text);copy.textContent='Copied'}catch{copy.textContent='Copying was blocked by the browser'}
+  }});
+  const send=(helpful,comment='')=>api('/api/feedback',{question:a.question,answer:a.answer,citations:cites,helpful,comment});
+  const done=t=>row.replaceChildren(copy,el('span',{className:'muted',role:'status',textContent:t}));
+  const vote=async(...args)=>{try{await send(...args);done('Thanks, saved.')}catch(e){done(e.message)}};
+  const no=el('button',{type:'button',textContent:'No',onclick(){
+    const why=el('input',{maxLength:1000,placeholder:'What was wrong? (optional)',ariaLabel:'What was wrong?'});
+    row.replaceChildren(copy,why,el('button',{type:'button',textContent:'Send',onclick:()=>vote(false,why.value)}));why.focus()}});
+  if(a.abstained)copy.hidden=true;
+  if(demo){row.append(copy);row.hidden=copy.hidden;return row} // no server to save feedback on
+  row.append(copy,el('span',{className:'muted',textContent:'Did this help?'}),el('button',{type:'button',textContent:'Yes',onclick:()=>vote(true)}),no);
+  return row;
+}
+const table=(head,rows)=>el('table',{},el('thead',{},el('tr',{},...head.map(h=>el('th',{scope:'col',textContent:h})))),el('tbody',{},...rows.map(r=>el('tr',{},...r.map(c=>el('td',{textContent:c}))))));
+
+let opened=0;
+async function openSource(c){
+  const turn=++opened,v=$('viewer'),path=`/api/documents/${encodeURIComponent(c.doc_id)}`;
+  document.querySelectorAll('.ref').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===`${c.doc_id}:${c.start}-${c.end}`));
+  try{
+    const d=await api(`${path}/lines?start=${c.start}&end=${c.end}`);
+    if(turn!==opened)return;
+    const draw=async focus=>{img.src=await pageImage(c.doc_id,c.page_start,c.start,c.end,focus)};
+    const img=el('img',{alt:`Page ${c.page_start} of ${d.citation} with the cited lines highlighted`});
+    const whole=el('button',{type:'button',textContent:'Show the whole page',onclick(){draw(false);whole.remove()}});
+    v.replaceChildren(
+      el('header',{},el('b',{textContent:c.citation}),el('a',{href:d.url,target:'_blank',rel:'noopener',textContent:'Official PDF'})),
+      el('div',{className:'lines'},...d.lines.map(l=>el('div',{className:l.cited?'cited':''},el('span',{textContent:`p${l.page}:${l.line}`}),l.text))),
+      el('details',{open:true},el('summary',{textContent:`As printed, page ${c.page_start}`}),img,el('div',{className:'actions',style:'margin:12px 16px'},whole)));
+    v.hidden=false;await draw(true);
+  }catch(err){if(turn===opened){v.hidden=false;v.replaceChildren(el('p',{className:'warn',textContent:err.message}))}}
+}
+
+const pct=x=>`${Math.round(x*100)}%`;
+function dots(rows,cls=''){
+  const plot=el('div',{className:'plot'});
+  for(const r of rows){
+    const ci=el('i',{className:'ci'}),dot=el('i',{className:'dot'});
+    ci.style.left=`${r.m.low*100}%`;ci.style.width=`${(r.m.high-r.m.low)*100}%`;dot.style.left=`${r.m.mean*100}%`;
+    const row=el('div',{className:`row ${cls} ${r.serving?'serving':''}`,tabIndex:0},el('span',{textContent:r.name}),el('div',{className:'track'},ci,dot),el('output',{textContent:pct(r.m.mean)}));
+    const show=(x,y)=>{const t=$('tip');t.replaceChildren(el('b',{textContent:pct(r.m.mean)}),`${r.name}. 95% interval ${pct(r.m.low)} to ${pct(r.m.high)}, ${r.m.n} questions. ${r.note||''}`);t.hidden=false;t.style.left=`${Math.min(x+12,innerWidth-t.offsetWidth-8)}px`;t.style.top=`${Math.min(y+14,innerHeight-t.offsetHeight-8)}px`};
+    row.onpointermove=e=>show(e.clientX,e.clientY);row.onfocus=()=>{const b=row.getBoundingClientRect();show(b.left+120,b.bottom-8)};
+    row.onpointerleave=row.onblur=()=>$('tip').hidden=true;
+    plot.append(row);
+  }
+  plot.append(el('div',{className:'axis'},el('div',{},el('span',{textContent:'0%'}),el('span',{textContent:'50%'}),el('span',{textContent:'100%'}))));
+  return plot;
+}
+const CONFIG={'structure/bm25':'BM25 only','structure/vector':'Vector only','structure/hybrid':'Hybrid','structure/hybrid_rerank':'Hybrid + rerank','fixed/hybrid_rerank':'Fixed-size chunks'};
+const ANSWER={correctness:['Correct','LLM judge against a reference answer.'],faithfulness:['Faithful','LLM judge: claims supported by the retrieved text.'],answer_relevancy:['Relevant','LLM judge.'],key_facts:['Key facts present','Every required amount, date or term is in the answer.'],cites_evidence:['Cites right lines','A citation overlaps the gold lines.'],answered:['Answers when it can','Answerable questions not refused.'],correct_abstention:['Declines when unsure','Unanswerable questions met with “I don’t know”.']};
+
+(async()=>{
+  try{
+    const r=await api('/api/evals'),ret=r.retrieval,name=x=>`${x.chunker}/${x.mode}`;
+    const serving=ret.rows.find(x=>name(x)==='structure/hybrid_rerank');
+    $('corpus').textContent=`${r.corpus.documents} regulations, ${r.corpus.pages} pages. Every answer cites the exact lines it came from, or says it doesn't know.`;
+    const kids=[
+      el('p',{className:'muted small',textContent:`${ret.n} answerable and ${r.dataset.categories['Unanswerable']??0} unanswerable held-out questions, run ${r.generated_at.slice(0,10)}`}),
+      el('div',{className:'hero'},el('b',{textContent:pct(serving.metrics.recall_at_k.mean)}),el('span',{textContent:`of the evidence is in the top ${ret.k} passages`})),
+      el('h3',{textContent:`Retrieval: recall@${ret.k}`}),
+      dots(ret.rows.map(x=>({name:CONFIG[name(x)],m:x.metrics.recall_at_k,serving:x===serving,note:`${x.chunker==='fixed'?'Hybrid + rerank over fixed-size chunks. ':''}Median ${Math.round(x.latency_ms_p50)} ms.`})))];
+    if(r.answers)kids.push(el('h3',{textContent:r.answers.generator==='claude'?'Answers: Claude':'Answers: no-LLM fallback'}),
+      dots(Object.keys(ANSWER).filter(k=>r.answers.metrics[k]).map(k=>({name:ANSWER[k][0],note:ANSWER[k][1],m:r.answers.metrics[k]})),'ans'),
+      r.answers.judged?null:el('p',{className:'muted small',textContent:'LLM-judged metrics were not run for these results.'}));
+    if(r.demo)kids.push(el('p',{className:'muted small',textContent:`Scores are for the server version. This demo's smaller models give the same answer to ${r.demo.same_answer} of the ${r.demo.n} questions, and get the key facts right on ${pct(r.demo.metrics.key_facts.mean)}.`}));
+    kids.push(el('p',{className:'muted small',textContent:'Dots are means; lines are 95% bootstrap intervals.'}),
+      el('details',{},el('summary',{textContent:'All retrieval numbers'}),el('div',{className:'scroll'},table(['Configuration',`Recall@${ret.k}`,'Hit@1','MRR','nDCG'],ret.rows.map(x=>[CONFIG[name(x)],pct(x.metrics.recall_at_k.mean),pct(x.metrics.hit_at_1.mean),x.metrics.mrr.mean.toFixed(2),x.metrics.ndcg.mean.toFixed(2)])))));
+    if(r.answers?.cases)kids.push(el('details',{},el('summary',{textContent:`All ${r.answers.cases.length} questions and answers`}),
+      ...[...r.answers.cases].sort((a,b)=>(a.outcome==='pass')-(b.outcome==='pass')).map(c=>el('details',{className:'case'},
+        el('summary',{},el('span',{className:c.outcome,textContent:{pass:'Pass',fail:'Miss',error:'Error'}[c.outcome]}),c.question),
+        el('p',{},el('b',{textContent:'Expected: '}),c.expected),
+        el('p',{},el('b',{textContent:'Got: '}),c.answer),
+        c.cited.length?el('p',{className:'muted',textContent:`Cited ${c.cited.join('; ')}`}):null))));
+    $('board').replaceChildren(...kids.filter(Boolean));
+  }catch(err){$('board').replaceChildren(el('p',{className:'muted',textContent:err.message}))}
+})();
+(async()=>{
+  try{
+    const docs=await api('/api/documents');
+    $('scope').append(...docs.map(d=>el('option',{value:d.doc_id,textContent:`${d.citation}, ${d.title} (${d.edition} edition)`})));
+  }catch{}
+  // A link such as /?q=... opens straight on the answer.
+  const link=new URLSearchParams(location.search);
+  if(link.get('in'))$('scope').value=link.get('in');
+  if($('scope').selectedIndex<0)$('scope').value='';
+  if(link.get('q')){$('question').value=link.get('q');$('ask').requestSubmit()}
+})();
+}
+</script>
+</body>
+</html>
