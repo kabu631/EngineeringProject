@@ -5,7 +5,7 @@ overtime, FMLA, OSHA recordkeeping). The answer cites the exact page and lines o
 or says "I don't know". Search combines BM25 with vectors and reranks the result, and every part of
 that is measured on hand-labelled questions.
 
-**[Try the live demo](https://kabu631.github.io/EngineeringProject/)**. It runs the same search in your
+**[Try the live demo](https://kabu631.github.io/hybrid-rag-assistant/)**. It runs the same search in your
 browser, with no server or API key, so it quotes the regulation and does not write answers.
 
 ## Eval scoreboard
